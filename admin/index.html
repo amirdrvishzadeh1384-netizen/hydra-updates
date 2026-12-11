@@ -10,99 +10,141 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
 :root {
-  --bg: #0e0f13; --panel: #16181e; --panel-2: #1c1f27; --line: #272a33; --line-2: #323642;
-  --text: #eceef3; --text-2: #a3a8b5; --text-3: #6d7280;
-  --accent: #7c6cff; --accent-2: #a89dff; --green: #3ecf8e; --amber: #f0b44c; --red: #f06a6a;
-  --r: 12px; --ease: cubic-bezier(.2,.7,.2,1);
+  --bg: #0b0c0f; --bg-2: #101217; --card: #15171d; --card-2: #1b1e26; --line: #24272f; --line-2: #2e323c;
+  --text: #f3f4f7; --text-2: #a6abb8; --text-3: #6b707d;
+  --brand: #ffd400; --brand-ink: #1a1500; --green: #34d399; --amber: #fbbf24; --red: #f87171; --violet: #a78bfa;
+  --r: 16px; --ease: cubic-bezier(.2,.7,.2,1);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 Vazirmatn, Tahoma, system-ui, sans-serif; }
-body { min-height: 100vh; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14.5px/1.65 Vazirmatn, Tahoma, system-ui, sans-serif; }
+body { min-height: 100vh; background: radial-gradient(1200px 500px at 85% -10%, rgba(255,212,0,.07), transparent 60%), var(--bg); }
 button, input { font: inherit; color: inherit; }
-.ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
-header.top { display: flex; align-items: center; gap: 8px 12px; margin-bottom: 20px; flex-wrap: wrap; }
-.tablewrap { overflow-x: auto; border-radius: var(--r); }
-header.top h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
-header.top .sp { flex: 1; }
-.muted { color: var(--text-2); }
-.faint { color: var(--text-3); }
-.btn { border: 1px solid var(--line-2); background: var(--panel-2); border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap; }
-.btn:hover { background: #242833; border-color: #3d4250; }
-.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-.btn.primary:hover { background: #8b7dff; }
-.btn.small { padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+.ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .01em; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 22px 18px 72px; }
+.muted { color: var(--text-2); } .faint { color: var(--text-3); }
+svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* top bar */
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.logo { width: 38px; height: 38px; border-radius: 11px; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 800; font-size: 19px; font-family: system-ui, sans-serif; box-shadow: 0 6px 22px rgba(255,212,0,.18); }
+.top h1 { font-size: 18px; margin: 0; font-weight: 700; line-height: 1.25; }
+.top .sub { font-size: 12.5px; color: var(--text-3); }
+.top .sp { flex: 1; }
+.ibtn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; cursor: pointer; color: var(--text-2); transition: .15s; }
+.ibtn:hover { color: var(--text); border-color: var(--line-2); background: var(--card-2); }
+.ibtn.spin svg { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-2); background: var(--card-2); border-radius: 12px; padding: 9px 16px; cursor: pointer; transition: .15s; white-space: nowrap; font-weight: 500; }
+.btn:hover { border-color: #3b404c; background: #222631; }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); font-weight: 700; }
+.btn.primary:hover { background: #ffe03d; }
+.btn.small { padding: 5px 12px; font-size: 13px; border-radius: 10px; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
-.btn.ghost:hover { background: var(--panel-2); color: var(--text); }
-.btn[disabled] { opacity: .5; cursor: default; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
-.card .n { font-size: 26px; font-weight: 700; line-height: 1.2; }
-.card .l { color: var(--text-2); font-size: 12.5px; }
-.card.on .n { color: var(--green); }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-@media (max-width: 760px) { .row2 { grid-template-columns: 1fr; } }
-.box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
-.box h3 { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; }
-.chip b { font-weight: 700; margin-inline-start: 6px; }
-.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 12px; }
-.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 7px; cursor: pointer; color: var(--text-2); }
-.seg button.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
-.search { flex: 1; min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
-table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-th, td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-th { font-size: 12px; font-weight: 600; color: var(--text-3); background: #13151a; position: sticky; top: 0; }
-tr:last-child td { border-bottom: 0; }
-tr.taken td { color: var(--text-3); }
-tr.taken td.who, tr.taken td.who * { color: var(--text-2); }
-tr.taken .ltr { text-decoration: none; }
-tr.free:hover td { background: #191c23; }
-.badge { display: inline-block; font-size: 11.5px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line-2); white-space: nowrap; }
-.badge.free { color: var(--green); border-color: rgba(62,207,142,.35); }
-.badge.given { color: var(--amber); border-color: rgba(240,180,76,.35); }
-.badge.used { color: var(--accent-2); border-color: rgba(168,157,255,.4); }
-.badge.removed { color: var(--red); border-color: rgba(240,106,106,.35); }
-.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); margin-inline-end: 6px; vertical-align: middle; }
-.dot.on { background: var(--green); box-shadow: 0 0 0 3px rgba(62,207,142,.15); }
-.who .nm { color: var(--text); font-weight: 600; }
-.who .sub { font-size: 12px; color: var(--text-3); }
-.warn { color: var(--amber); font-size: 12px; }
-.more { text-align: center; margin-top: 12px; }
-.center { max-width: 460px; margin: 10vh auto; }
-.field { margin: 12px 0; }
-.field label { display: block; font-size: 12.5px; color: var(--text-2); margin-bottom: 5px; }
-.field input { width: 100%; background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 12px; }
-.help { font-size: 12.5px; color: var(--text-2); }
-.help ol { padding-inline-start: 18px; margin: 6px 0; }
+.btn.ghost:hover { background: var(--card-2); color: var(--text); }
+.btn[disabled] { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* callout */
+.callout { display: flex; align-items: center; gap: 12px; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); color: #fde68a; border-radius: 14px; padding: 11px 14px; margin-bottom: 16px; font-size: 13.5px; }
+.callout .sp { flex: 1; }
+/* hero: next account */
+.hero { position: relative; overflow: hidden; background: linear-gradient(160deg, #1d1f26, #14161b); border: 1px solid var(--line-2); border-radius: 22px; padding: 22px; margin-bottom: 18px; }
+.hero::after { content: ""; position: absolute; inset: auto -60px -90px auto; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255,212,0,.16), transparent 70%); pointer-events: none; }
+.hero .lbl { display: flex; align-items: center; gap: 8px; color: var(--text-2); font-size: 13px; }
+.hero .lbl b { color: var(--brand); font-weight: 700; }
+.creds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 16px; }
+.cred { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+.cred .k { font-size: 12px; color: var(--text-3); }
+.cred .v { font-size: 19px; font-weight: 700; }
+.cred .grow { flex: 1; min-width: 0; }
+.give { display: flex; gap: 10px; }
+.give input { flex: 1; min-width: 0; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 14px; }
+.give input::placeholder { color: var(--text-3); }
+.hero.done .creds { animation: swap .45s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.stat .n { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.stat .l { font-size: 12.5px; color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.stat.live .n { color: var(--green); }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+.where { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; color: var(--text-2); font-size: 13px; }
+.chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 12.5px; color: var(--text); }
+.chip b { margin-inline-start: 6px; color: var(--brand); }
+/* list */
+.listhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.tabs { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 3px; overflow-x: auto; max-width: 100%; }
+.tabs button { border: 0; background: transparent; padding: 6px 13px; border-radius: 9px; cursor: pointer; color: var(--text-2); white-space: nowrap; }
+.tabs button.on { background: var(--card-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+.tabs .c { font-size: 11.5px; color: var(--text-3); margin-inline-start: 5px; }
+.search { flex: 1; min-width: 170px; display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; color: var(--text-3); }
+.search input { flex: 1; border: 0; background: transparent; padding: 9px 0; outline: none; color: var(--text); }
+.list { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .12s; }
+.item:last-child { border-bottom: 0; }
+.item:hover { background: #1a1d24; }
+.av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; flex: none; position: relative; }
+.av.on::after { content: ""; position: absolute; bottom: 0; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid var(--card); }
+.av.blank { background: var(--card-2); color: var(--text-3); border: 1px dashed var(--line-2); }
+.item .main { flex: 1; min-width: 0; }
+.item .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .meta { font-size: 12.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .meta .ltr { font-size: 12px; }
+.item .end { text-align: end; flex: none; display: flex; align-items: center; gap: 10px; }
+.item .when { font-size: 12px; color: var(--text-3); min-width: 70px; }
+.item.taken .nm, .item.taken .av { opacity: .9; }
+.item.grey { opacity: .5; }
+.item.grey:hover { opacity: .75; }
+.tag { font-size: 11.5px; padding: 2px 10px; border-radius: 999px; white-space: nowrap; font-weight: 600; }
+.tag.free { color: var(--green); background: rgba(52,211,153,.1); }
+.tag.given { color: var(--amber); background: rgba(251,191,36,.1); }
+.tag.used { color: var(--violet); background: rgba(167,139,250,.12); }
+.tag.removed { color: var(--red); background: rgba(248,113,113,.1); }
+.warn { color: var(--amber); }
+.more { text-align: center; padding: 12px; }
+.empty { text-align: center; color: var(--text-3); padding: 34px 10px; }
+/* screens + dialogs */
+.center { max-width: 440px; margin: 9vh auto; background: var(--card); border: 1px solid var(--line-2); border-radius: 22px; padding: 26px; }
+.center h2 { margin: 12px 0 6px; font-size: 20px; }
+.field { margin: 14px 0; }
+.field label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+.field input { width: 100%; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 14px; }
+.help { font-size: 13px; color: var(--text-2); }
+.steps { margin: 8px 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; position: relative; padding: 4px 30px 4px 0; font-size: 13px; color: var(--text-2); }
+.steps li::before { content: counter(s, persian); position: absolute; right: 0; top: 5px; width: 20px; height: 20px; border-radius: 50%; background: var(--card-2); border: 1px solid var(--line-2); font-size: 11.5px; display: grid; place-items: center; color: var(--text); }
 .err { color: var(--red); font-size: 13px; min-height: 1.4em; margin: 6px 0; }
-.modal-bg { position: fixed; inset: 0; background: rgba(5,6,9,.6); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity .18s var(--ease); z-index: 10; }
+.ok { color: var(--green); }
+.modal-bg { position: fixed; inset: 0; background: rgba(4,5,8,.66); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; transition: opacity .18s var(--ease); z-index: 10; }
 .modal-bg.show { opacity: 1; }
-.modal { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; padding: 20px; width: 100%; max-width: 440px; transform: translateY(8px); transition: transform .2s var(--ease); }
+.modal { background: var(--card); border: 1px solid var(--line-2); border-radius: 22px; padding: 22px; width: 100%; max-width: 460px; max-height: 92vh; overflow: auto; transform: translateY(10px) scale(.98); transition: transform .22s var(--ease); }
 .modal-bg.show .modal { transform: none; }
-.modal h2 { margin: 0 0 4px; font-size: 17px; }
-.cred { background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
-.cred div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; }
-.cred .ltr { font-size: 16px; font-weight: 600; letter-spacing: .02em; }
-.actions { display: flex; gap: 8px; justify-content: flex-start; margin-top: 14px; flex-wrap: wrap; }
-.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 10px); background: #22252e; border: 1px solid var(--line-2); padding: 9px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 20; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-.loading { padding: 40px; text-align: center; color: var(--text-2); }
-.devs { margin: 0; padding: 0; list-style: none; }
-.devs li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.modal h2 { margin: 0 0 4px; font-size: 18px; }
+.modal .creds { grid-template-columns: 1fr; }
+.sect { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+.sect h3 { margin: 0 0 6px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.devs { margin: 6px 0 0; padding: 0; list-style: none; }
+.devs li { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .devs li:last-child { border-bottom: 0; }
-@media (max-width: 760px) {
-  .hide-sm { display: none; } th, td { padding: 8px; } .wrap { padding: 16px 12px 48px; }
-  header.top h1 { flex-basis: 100%; } header.top .sp { display: none; } header.top .btn.primary { margin-inline-start: auto; }
-  .seg { overflow-x: auto; max-width: 100%; } .toolbar { flex-direction: column; align-items: stretch; }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 12px); background: #23262f; border: 1px solid var(--line-2); padding: 10px 18px; border-radius: 12px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 20; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.loading { padding: 70px 20px; text-align: center; color: var(--text-2); }
+.loading .logo { margin: 0 auto 14px; animation: breathe 1.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(.92); opacity: .7; } }
+@media (max-width: 720px) {
+  .wrap { padding: 16px 12px 56px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .creds { grid-template-columns: 1fr; }
+  .give { flex-direction: column; }
+  .item .when { display: none; }
+  .hero { padding: 18px; border-radius: 18px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><div class="loading">در حال باز کردن…</div></div>
+<div class="wrap" id="app"><div class="loading"><div class="logo">H</div>در حال باز کردن…</div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 "use strict";
@@ -180,7 +222,7 @@ function unseal(priv, e) {
 
 // ---------------------------------------------------------------- load
 function load() {
-  $("#app").innerHTML = '<div class="loading">در حال خواندن حساب‌ها و ورودها از گیت‌هاب…</div>';
+  if (!S.loaded) $("#app").innerHTML = '<div class="loading"><div class="logo">H</div>در حال خواندن حساب‌ها از گیت‌هاب…</div>';
   return Promise.all([readFile("accounts.json"), readFile("admin-key.pem"), allIssues(), gh("/contents/panel-token.txt", { soft: true })]).then(function (r) {
     if (!r[0]) throw Object.assign(new Error("noacc"), { kind: "noacc" });
     var j = JSON.parse(r[0].text);
@@ -259,116 +301,159 @@ function save(change, msg) {
 function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 
 // ---------------------------------------------------------------- views
+var ICON = {
+  copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  refresh: '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  key: '<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+};
+function icon(n) { var s = document.createElement("span"); s.style.display = "inline-flex"; s.innerHTML = ICON[n]; return s; }
+function logo() { return el("div", { class: "logo", text: "H" }); }
+var HUES = [42, 160, 265, 200, 330, 20, 120, 290];
+function avatar(name, on) {
+  if (!name) return el("div", { class: "av blank" + (on ? " on" : ""), text: "؟" });
+  var s = 0; for (var i = 0; i < name.length; i++) s = (s * 31 + name.charCodeAt(i)) >>> 0;
+  var h = HUES[s % HUES.length];
+  return el("div", { class: "av" + (on ? " on" : ""), style: "background:hsl(" + h + " 70% 22%);color:hsl(" + h + " 90% 78%)", text: name.trim().charAt(0) });
+}
+function freeList() { return S.acc.filter(function (x) { return stateOf(x) === "free"; }); }
+
 function login(msg) {
   var app = $("#app"); app.innerHTML = "";
-  var inp = el("input", { id: "tok", type: "password", autocomplete: "off", spellcheck: "false", dir: "ltr", placeholder: "github_pat_…" });
+  var inp = el("input", { id: "tok", type: "password", autocomplete: "off", spellcheck: "false", dir: "ltr", placeholder: "gho_…  یا  github_pat_…" });
   var err = el("p", { class: "err", text: msg || "" });
-  var f = el("form", { class: "center box", onsubmit: function (ev) {
+  var f = el("form", { class: "center", onsubmit: function (ev) {
     ev.preventDefault();
     var t = inp.value.trim();
-    if (!/^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "این شبیه توکن گیت‌هاب نیست. باید با github_pat_ یا gho_ شروع شود."; inp.focus(); return; }
+    if (!/^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "این شبیه توکن گیت‌هاب نیست. باید با gho_ یا github_pat_ شروع شود."; inp.focus(); return; }
     try { localStorage.setItem(TK, t); } catch (e) {}
     load();
   } }, [
-    el("h3", { text: "حساب‌های هایدرا استودیو" }),
-    el("p", { class: "help", text: "برای باز شدن، توکن گیت‌هاب خودت را یک بار اینجا بگذار. فقط در همین مرورگر می‌ماند." }),
-    el("div", { class: "field" }, [el("label", { for: "tok", text: "توکن گیت‌هاب" }), inp]),
+    logo(),
+    el("h2", { text: "حساب‌های هایدرا استودیو" }),
+    el("p", { class: "help", text: "فقط یک بار: توکن گیت‌هاب خودت را بگذار. در همین مرورگر می‌ماند و جای دیگری نمی‌رود." }),
+    el("ol", { class: "steps" }, [
+      el("li", {}, ["در ترمینال مک بزن: ", el("span", { class: "ltr", text: "gh auth token | pbcopy" })]),
+      el("li", { text: "همین‌جا Paste کن و «باز کن» را بزن." })
+    ]),
+    el("div", { class: "field" }, [el("label", { for: "tok", text: "توکن گیت‌هاب خودت" }), inp]),
     err,
-    el("button", { class: "btn primary", type: "submit", text: "باز کن" }),
-    el("div", { class: "help", style: "margin-top:14px" }, [
-      el("b", { text: "سریع‌ترین راه: " }), "در ترمینال مک بزن ", el("span", { class: "ltr", text: "gh auth token | pbcopy" }), " و همین‌جا Paste کن.",
-      el("br"), el("span", { class: "faint", text: "یا یک توکن fine-grained بساز: فقط ریپوی hydra-signins، دسترسی Contents: Read and write و Issues: Read-only." })
-    ])
+    el("button", { class: "btn primary", type: "submit", style: "width:100%;justify-content:center", text: "باز کن" }),
+    el("p", { class: "faint", style: "font-size:12px;margin:14px 0 0", text: "توکن پنل (github_pat_…) اینجا نمی‌آید؛ آن را بعداً در تنظیمات می‌گذاری." })
   ]);
   app.appendChild(f); setTimeout(function () { inp.focus(); }, 30);
 }
 
 function render() {
   var app = $("#app"); app.innerHTML = "";
-  var c = { free: 0, given: 0, used: 0, removed: 0 }, online = 0, week = 0, places = {}, vers = {};
+  var c = { free: 0, given: 0, used: 0, removed: 0 }, online = 0, places = {};
   S.acc.forEach(function (a) {
     c[stateOf(a)]++;
     if (isOnline(a)) online++;
-    if (Date.now() - lastSeen(a) < 7 * 86400000) week++;
-    (a.devs || []).forEach(function (d) {
-      var p = place(d.name && d.name.tz); places[p] = (places[p] || 0) + 1;
-      if (d.ver && Date.now() - Date.parse(d.seen) < 30 * 86400000) vers[d.ver] = (vers[d.ver] || 0) + 1;
-    });
+    (a.devs || []).forEach(function (d) { var p = place(d.name && d.name.tz); places[p] = (places[p] || 0) + 1; });
   });
+  S.counts = c;
+  var rb = el("button", { class: "ibtn", title: "تازه کن", "aria-label": "تازه کن", onclick: function () { rb.classList.add("spin"); load(); } }, [icon("refresh")]);
   app.appendChild(el("header", { class: "top" }, [
-    el("h1", { text: "حساب‌های هایدرا استودیو" }), el("span", { class: "sp" }),
-    el("button", { class: "btn ghost", text: "تازه کن", onclick: load }),
-    el("button", { class: "btn ghost", text: "تنظیمات", onclick: settings }),
-    el("button", { class: "btn primary", text: "برداشتن حساب بعدی", onclick: function () { take(null); } })
+    logo(),
+    el("div", {}, [el("h1", { text: "حساب‌های هایدرا استودیو" }), el("div", { class: "sub", text: fa(S.acc.length) + " حساب · " + fa(c.used) + " نفر وارد شده‌اند" })]),
+    el("span", { class: "sp" }), rb,
+    el("button", { class: "ibtn", title: "تنظیمات", "aria-label": "تنظیمات", onclick: settings }, [icon("gear")])
   ]));
-  if (!S.panelToken) app.appendChild(el("p", { class: "warn", text: "توکن پنل هنوز ذخیره نشده: تا وقتی نباشد پنل‌ها نمی‌توانند ورودشان را اینجا گزارش کنند. از «تنظیمات» بگذارش." }));
-  function card(n, l, cls) { return el("div", { class: "card" + (cls ? " " + cls : "") }, [el("div", { class: "n", text: fa(n) }), el("div", { class: "l", text: l })]); }
-  app.appendChild(el("div", { class: "cards" }, [
-    card(S.acc.length, "همه‌ی حساب‌ها"), card(c.free, "آزاد"), card(c.given + c.used, "داده شده"),
-    card(c.used, "وارد پنل شده‌اند"), card(online, "فعال در ۲۴ ساعت گذشته", "on"), card(week, "فعال در ۷ روز گذشته")
+  if (!S.panelToken) app.appendChild(el("div", { class: "callout" }, [icon("key"),
+    el("span", { text: "توکن پنل هنوز ذخیره نشده؛ بدون آن اسم و آنلاین بودن آدم‌ها اینجا نمی‌آید." }), el("span", { class: "sp" }),
+    el("button", { class: "btn small", text: "گذاشتنش", onclick: settings })]));
+  app.appendChild(hero());
+  function stat(n, l, cls, dot) { return el("div", { class: "stat" + (cls ? " " + cls : "") }, [el("div", { class: "n", text: fa(n) }), el("div", { class: "l" }, [dot ? el("span", { class: "pulse" }) : null, l])]); }
+  app.appendChild(el("div", { class: "stats" }, [
+    stat(online, "آنلاین امروز", "live", true), stat(c.used, "وارد پنل شده‌اند"), stat(c.given + c.used, "داده شده"), stat(c.free, "آزاد")
   ]));
-  function chips(obj, empty) {
-    var k = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
-    return k.length ? el("div", { class: "chips" }, k.map(function (x) { return el("span", { class: "chip" }, [el("bdi", { text: x }), el("b", { text: fa(obj[x]) })]); })) : el("p", { class: "faint", text: empty });
-  }
-  app.appendChild(el("div", { class: "row2" }, [
-    el("div", { class: "box" }, [el("h3", { text: "کجا هستند (از منطقه‌ی زمانی کامپیوترشان)" }), chips(places, "هنوز کسی وارد نشده.")]),
-    el("div", { class: "box" }, [el("h3", { text: "نسخه‌ای که دارند (۳۰ روز گذشته)" }), chips(vers, "هنوز گزارشی نیست.")])
-  ]));
+  var pk = Object.keys(places).sort(function (a, b) { return places[b] - places[a]; });
+  if (pk.length) app.appendChild(el("div", { class: "where" }, [icon("pin"), "کجا هستند:"].concat(pk.map(function (p) { return el("span", { class: "chip" }, [el("bdi", { text: p }), el("b", { text: fa(places[p]) })]); }))));
 
-  var search = el("input", { class: "search", type: "search", placeholder: "جست‌وجو: نام کاربری، اسم، تلفن…", value: S.q,
-    oninput: function () { S.q = search.value; S.shown = 200; drawRows(); } });
-  var seg = el("div", { class: "seg", role: "tablist" }, [["all", "همه"], ["free", "آزاد"], ["given", "داده شده"], ["used", "وارد شده"], ["online", "فعال"], ["removed", "حذف شده"]].map(function (f) {
-    return el("button", { class: S.filter === f[0] ? "on" : "", role: "tab", "aria-selected": S.filter === f[0] ? "true" : "false", text: f[1],
-      onclick: function () { S.filter = f[0]; S.shown = 200; render(); } });
-  }));
-  app.appendChild(el("div", { class: "toolbar" }, [seg, search]));
-  var tbody = el("tbody");
-  app.appendChild(el("div", { class: "tablewrap" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [
-    el("th", { text: "نام کاربری" }), el("th", { text: "رمز" }), el("th", { text: "وضعیت" }), el("th", { text: "مال چه کسی" }),
-    el("th", { class: "hide-sm", text: "کجا" }), el("th", { class: "hide-sm", text: "آخرین بار" }), el("th", { text: "" })])]), tbody])]));
-  var more = el("div", { class: "more" });
-  app.appendChild(more);
-
-  function drawRows() {
-    tbody.innerHTML = ""; more.innerHTML = "";
-    var q = S.q.trim().toLowerCase();
-    var list = S.acc.filter(function (a) {
-      var st = stateOf(a), f = S.filter;
-      if (f === "online" ? !isOnline(a) : f === "given" ? (st !== "given" && st !== "used") : (f !== "all" && f !== st)) return false;
-      if (!q) return true;
-      var o = owner(a), hay = [a.u, a.to || "", o ? o.f + " " + o.l + " " + (o.ph || "") : ""].join(" ").toLowerCase();
-      return hay.indexOf(q) >= 0;
+  var TABS = [["used", "وارد شده‌ها", c.used], ["given", "داده شده", c.given], ["free", "آزاد", c.free], ["all", "همه", S.acc.length]];
+  if (!S.tabSet) { S.filter = c.used ? "used" : (c.given ? "given" : "free"); S.tabSet = true; }
+  var q = el("input", { type: "search", placeholder: "جست‌وجو: اسم، تلفن، نام کاربری…", value: S.q, "aria-label": "جست‌وجو", oninput: function () { S.q = q.value; S.shown = 150; drawList(); } });
+  app.appendChild(el("div", { class: "listhead" }, [
+    el("div", { class: "tabs", role: "tablist" }, TABS.map(function (t) {
+      return el("button", { class: S.filter === t[0] ? "on" : "", role: "tab", "aria-selected": S.filter === t[0] ? "true" : "false", "data-f": t[0],
+        onclick: function () { S.filter = t[0]; S.shown = 150; render(); } }, [t[1], el("span", { class: "c", text: fa(t[2]) })]);
+    })),
+    el("label", { class: "search" }, [icon("search"), q])
+  ]));
+  var list = el("div", { class: "list" });
+  app.appendChild(list);
+  function drawList() {
+    list.innerHTML = "";
+    var qq = S.q.trim().toLowerCase(), f = S.filter;
+    var items = S.acc.filter(function (a) {
+      var st = stateOf(a);
+      if (f !== "all" && f !== st) return false;
+      if (!qq) return true;
+      var o = owner(a);
+      return [a.u, a.to || "", o ? o.f + " " + o.l + " " + (o.ph || "") : ""].join(" ").toLowerCase().indexOf(qq) >= 0;
     });
-    list.slice(0, S.shown).forEach(function (a) { tbody.appendChild(rowOf(a)); });
-    if (!list.length) tbody.appendChild(el("tr", {}, [el("td", { colspan: "7", class: "faint", style: "text-align:center;padding:28px", text: "چیزی پیدا نشد." })]));
-    if (list.length > S.shown) more.appendChild(el("button", { class: "btn", text: "نمایش بیشتر (" + fa(list.length - S.shown) + " تای دیگر)", onclick: function () { S.shown += 400; drawRows(); } }));
+    if (f === "used") items.sort(function (x, y) { return lastSeen(y) - lastSeen(x); });
+    items.slice(0, S.shown).forEach(function (a) { list.appendChild(itemOf(a)); });
+    if (!items.length) list.appendChild(el("div", { class: "empty", text: qq ? "چیزی پیدا نشد." : f === "used" ? "هنوز کسی وارد پنل نشده. وقتی وارد شوند، اسمشان اینجا می‌آید." : "این بخش خالی است." }));
+    if (items.length > S.shown) list.appendChild(el("div", { class: "more" }, [el("button", { class: "btn small", text: "نمایش بیشتر (" + fa(items.length - S.shown) + ")", onclick: function () { S.shown += 300; drawList(); } })]));
   }
-  drawRows();
+  drawList();
 }
 
-function rowOf(a) {
-  var st = stateOf(a), o = owner(a), seen = lastSeen(a), dev0 = (a.devs || [])[0];
-  var who = el("td", { class: "who" });
-  if (o) {
-    who.appendChild(el("div", { class: "nm", text: o.f + " " + o.l }));
-    var sub = [o.ph ? o.ph : null, a.to && a.to !== o.f + " " + o.l ? "داده شد به: " + a.to : null].filter(Boolean).join(" · ");
-    if (sub) who.appendChild(el("div", { class: "sub", text: sub }));
-  } else if (a.to) who.appendChild(el("div", { text: a.to }));
-  else if (st === "used") who.appendChild(el("span", { class: "faint", text: "بی‌نام (نسخه‌ی قدیمی پنل)" }));
-  if ((a.devs || []).length > 1) who.appendChild(el("div", { class: "warn", text: fa(a.devs.length) + " کامپیوتر" }));
-  if ((a.devs || []).some(function (d) { return !d.ok; })) who.appendChild(el("div", { class: "warn", text: "یک گزارش تأیید نشد" }));
-  var acts = el("td", { style: "text-align:end" });
-  if (st === "free") acts.appendChild(el("button", { class: "btn small", text: "بده", onclick: function () { take(a); } }));
-  else acts.appendChild(el("button", { class: "btn small ghost", text: "جزئیات", onclick: function () { details(a); } }));
-  return el("tr", { class: st === "free" ? "free" : "taken" }, [
-    el("td", {}, [el("span", { class: "ltr", text: a.u })]),
-    el("td", {}, [el("span", { class: "ltr", text: st === "free" ? a.pw : "••••-••••-••••" })]),
-    el("td", {}, [isOnline(a) ? el("span", { class: "dot on", title: "فعال در ۲۴ ساعت گذشته" }) : null, el("span", { class: "badge " + st, text: LABEL[st] })]),
-    who,
-    el("td", { class: "hide-sm", text: o ? place(o.tz) : "" }),
-    el("td", { class: "hide-sm", text: seen ? ago(seen) : (a.on ? "داده شد " + new Date(a.on).toLocaleDateString("fa-IR") : "") }),
-    acts
+// the main action: the next free account, ready to copy and hand out
+function hero() {
+  var free = freeList(), a = free[0];
+  var box = el("section", { class: "hero" + (S.justGave ? " done" : ""), "aria-label": "حساب بعدی" });
+  S.justGave = false;
+  if (!a) { box.appendChild(el("div", { class: "lbl" }, ["حساب آزادی نمانده. برای ساختن ۵۰۰ تای دیگر: ", el("span", { class: "ltr", text: "node tools/users.js batch 500 --push" })])); return box; }
+  box.appendChild(el("div", { class: "lbl" }, ["حساب بعدی برای دادن", el("span", { class: "faint", text: "· " + fa(free.length) + " حساب آزاد مانده" })]));
+  function cred(k, v) {
+    return el("div", { class: "cred" }, [el("div", { class: "grow" }, [el("div", { class: "k", text: k }), el("div", { class: "v ltr", text: v })]),
+      el("button", { class: "ibtn", title: "کپی " + k, "aria-label": "کپی " + k, onclick: function () { copy(v, k); } }, [icon("copy")])]);
+  }
+  box.appendChild(el("div", { class: "creds" }, [cred("نام کاربری", a.u), cred("رمز", a.pw)]));
+  var to = el("input", { id: "heroTo", type: "text", maxlength: "60", placeholder: "به چه کسی می‌دهی؟ (اختیاری)", "aria-label": "به چه کسی می‌دهی" });
+  var go = el("button", { class: "btn primary" }, [icon("check"), "دادم"]);
+  function give() {
+    go.disabled = true;
+    var who = to.value.trim();
+    copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, null);
+    save(function () { a.st = "given"; a.on = today(); if (who) a.to = who; }, "given: " + a.u).then(function () {
+      toast(a.u + (who ? " به " + who : "") + " داده شد"); S.justGave = true; render();
+      setTimeout(function () { var i = $("#heroTo"); if (i) i.focus(); }, 30);
+    }, function (e) { delete a.st; delete a.on; delete a.to; go.disabled = false; toast("ذخیره نشد: " + (e.message || e)); });
+  }
+  go.addEventListener("click", give);
+  to.addEventListener("keydown", function (ev) { if (ev.key === "Enter") give(); });
+  box.appendChild(el("div", { class: "give" }, [to,
+    el("button", { class: "btn", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } }, [icon("copy"), "کپی هر دو"]), go]));
+  return box;
+}
+
+function itemOf(a) {
+  var st = stateOf(a), o = owner(a), on = isOnline(a), seen = lastSeen(a);
+  var name = o ? o.f + " " + o.l : (a.to || "");
+  var meta = [];
+  meta.push(el("span", { class: "ltr", text: a.u }));
+  if (o && o.ph) meta.push(" · ", el("span", { class: "ltr", text: o.ph }));
+  if (o) meta.push(" · " + place(o.tz));
+  if ((a.devs || []).length > 1) meta.push(el("span", { class: "warn", text: " · " + fa(a.devs.length) + " کامپیوتر" }));
+  if ((a.devs || []).some(function (d) { return !d.ok; })) meta.push(el("span", { class: "warn", text: " · تأیید نشده" }));
+  var when = seen ? (on ? "آنلاین" : ago(seen)) : (a.on ? new Date(a.on).toLocaleDateString("fa-IR") : "");
+  var end = el("div", { class: "end" }, [el("span", { class: "when", text: when }), el("span", { class: "tag " + st, text: LABEL[st] })]);
+  if (st === "free") {
+    end.insertBefore(el("span", { class: "ltr faint", style: "font-size:12.5px", text: a.pw }), end.firstChild);
+    end.appendChild(el("button", { class: "btn small", text: "بده", onclick: function (ev) { ev.stopPropagation(); take(a); } }));
+  }
+  return el("div", { class: "item " + (st === "used" ? "taken" : st === "free" ? "free" : "grey"), role: "button", tabindex: "0",
+    onclick: function () { st === "free" ? take(a) : details(a); }, onkeydown: function (ev) { if (ev.key === "Enter") this.click(); } }, [
+    avatar(name, on),
+    el("div", { class: "main" }, [el("div", { class: "nm", text: name || (st === "free" ? "حساب آزاد" : st === "used" ? "بی‌نام (پنل قدیمی)" : "—") }), el("div", { class: "meta" }, meta)]),
+    end
   ]);
 }
 
@@ -384,65 +469,61 @@ function modal(build) {
   var f = m.querySelector("input, button"); if (f) setTimeout(function () { f.focus(); }, 30);
 }
 function copy(text, what) {
-  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(what + " کپی شد"); }, function () { toast("کپی نشد؛ دستی انتخاب کن"); });
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { if (what) toast(what + " کپی شد"); }, function () { if (what) toast("کپی نشد؛ دستی انتخاب کن"); });
 }
-// hand out an account: the next free one, or the one clicked
+function credBox(a) {
+  function row(k, v) { return el("div", { class: "cred" }, [el("div", { class: "grow" }, [el("div", { class: "k", text: k }), el("div", { class: "v ltr", text: v })]),
+    el("button", { class: "ibtn", title: "کپی " + k, "aria-label": "کپی " + k, onclick: function () { copy(v, k); } }, [icon("copy")])]); }
+  return el("div", { class: "creds" }, [row("نام کاربری", a.u), row("رمز", a.pw)]);
+}
+// hand out one particular free account
 function take(a) {
-  a = a || S.acc.filter(function (x) { return stateOf(x) === "free"; })[0];
-  if (!a) { toast("حساب آزادی نمانده. با  node tools/users.js batch 500 --push  بیشتر بساز."); return; }
   modal(function (m, close) {
     var to = el("input", { id: "to", type: "text", maxlength: "60", placeholder: "مثلاً علی رضایی (اختیاری)" });
-    var go = el("button", { class: "btn primary", text: "دادم، خاکستری‌اش کن" });
-    m.appendChild(el("h2", { text: "دادن حساب" }));
-    m.appendChild(el("p", { class: "help", text: "این‌ها را برای آن شخص بفرست. وقتی وارد پنل شود، اسم و فامیلش را خودش می‌نویسد و اینجا می‌آید." }));
-    m.appendChild(el("div", { class: "cred" }, [
-      el("div", {}, [el("span", { class: "muted", text: "نام کاربری" }), el("span", { class: "ltr", text: a.u })]),
-      el("div", {}, [el("span", { class: "muted", text: "رمز" }), el("span", { class: "ltr", text: a.pw })])
-    ]));
-    m.appendChild(el("div", { class: "field" }, [el("label", { for: "to", text: "به چه کسی می‌دهی؟" }), to]));
+    var go = el("button", { class: "btn primary" }, [icon("check"), "دادم"]);
     var err = el("p", { class: "err" });
+    m.appendChild(el("h2", { text: "دادن این حساب" }));
+    m.appendChild(credBox(a));
+    m.appendChild(el("div", { class: "field" }, [el("label", { for: "to", text: "به چه کسی می‌دهی؟" }), to]));
     m.appendChild(err);
     go.addEventListener("click", function () {
-      go.disabled = true; go.textContent = "در حال ذخیره…";
+      go.disabled = true;
       var who = to.value.trim();
       save(function () { a.st = "given"; a.on = today(); if (who) a.to = who; }, "given: " + a.u).then(function () {
         close(); toast(a.u + " داده شد"); render();
-      }, function (e) { go.disabled = false; go.textContent = "دادم، خاکستری‌اش کن"; err.textContent = "ذخیره نشد: " + (e.message || e); a.st = undefined; a.on = undefined; a.to = undefined; });
+      }, function (e) { go.disabled = false; delete a.st; delete a.on; delete a.to; err.textContent = "ذخیره نشد: " + (e.message || e); });
     });
-    m.appendChild(el("div", { class: "actions" }, [
-      el("button", { class: "btn", text: "کپی هر دو", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } }),
-      go, el("button", { class: "btn ghost", text: "بستن", onclick: close })
-    ]));
+    m.appendChild(el("div", { class: "actions" }, [go,
+      el("button", { class: "btn", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } }, [icon("copy"), "کپی هر دو"]),
+      el("button", { class: "btn ghost", text: "بستن", onclick: close })]));
   });
 }
 function details(a) {
-  var st = stateOf(a);
+  var st = stateOf(a), o = owner(a);
   modal(function (m, close) {
-    m.appendChild(el("h2", {}, [el("span", { class: "ltr", text: a.u })]));
-    m.appendChild(el("p", { class: "help" }, [el("span", { class: "badge " + st, text: LABEL[st] }), a.to ? "  داده شد به: " + a.to : "", a.on ? "  (" + new Date(a.on).toLocaleDateString("fa-IR") + ")" : ""]));
-    m.appendChild(el("div", { class: "cred" }, [
-      el("div", {}, [el("span", { class: "muted", text: "نام کاربری" }), el("span", { class: "ltr", text: a.u })]),
-      el("div", {}, [el("span", { class: "muted", text: "رمز" }), el("span", { class: "ltr", text: a.pw })])
-    ]));
+    m.appendChild(el("div", { style: "display:flex;align-items:center;gap:12px" }, [avatar(o ? o.f + " " + o.l : a.to || "", isOnline(a)),
+      el("div", {}, [el("h2", { text: o ? o.f + " " + o.l : (a.to || a.u) }), el("span", { class: "tag " + st, text: LABEL[st] })])]));
+    if (a.to || a.on) m.appendChild(el("p", { class: "help", text: [a.to ? "داده شد به " + a.to : "داده شد", a.on ? "در " + new Date(a.on).toLocaleDateString("fa-IR") : ""].join(" ") }));
+    m.appendChild(credBox(a));
     if ((a.devs || []).length) {
-      m.appendChild(el("h3", { style: "font-size:13px;margin:12px 0 4px;color:var(--text-2)", text: "کامپیوترهایی که با این حساب وارد شده‌اند" }));
-      m.appendChild(el("ul", { class: "devs" }, a.devs.map(function (d) {
-        var n = d.name;
+      m.appendChild(el("div", { class: "sect" }, [el("h3", { text: "کامپیوترهایی که با این حساب وارد شده‌اند" }), el("ul", { class: "devs" }, a.devs.map(function (d) {
+        var n = d.name, on = Date.now() - Date.parse(d.seen) < ONLINE_MS;
         return el("li", {}, [
-          el("div", { class: "nm", text: n ? n.f + " " + n.l + (n.ph ? " · " + n.ph : "") : "بی‌نام" }),
-          el("div", { class: "faint", style: "font-size:12px", text: [place(n && n.tz), "اولین ورود " + new Date(d.at).toLocaleDateString("fa-IR"), "آخرین بار " + ago(Date.parse(d.seen)), d.ver ? "نسخه " + d.ver : "", d.ok ? "" : "تأیید نشده"].filter(Boolean).join(" · ") })
+          el("div", { style: "font-weight:600" }, [n ? n.f + " " + n.l : "بی‌نام", n && n.ph ? el("span", { class: "ltr faint", style: "font-weight:400;margin-inline-start:8px", text: n.ph }) : null]),
+          el("div", { class: "faint", style: "font-size:12.5px" }, [[place(n && n.tz), "اولین ورود " + new Date(d.at).toLocaleDateString("fa-IR"), on ? "آنلاین" : "آخرین بار " + ago(Date.parse(d.seen)), d.ver ? "نسخه " + d.ver : ""].filter(Boolean).join(" · "),
+            d.ok ? null : el("span", { class: "warn", text: " · تأیید نشده" })])
         ]);
-      })));
+      }))]));
     }
-    var acts = el("div", { class: "actions" }, [el("button", { class: "btn", text: "کپی نام کاربری و رمز", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } })]);
-    if (st === "given") acts.appendChild(el("button", { class: "btn ghost", text: "برگردان به آزاد", onclick: function () {
+    var acts = el("div", { class: "actions" });
+    if (st === "given") acts.appendChild(el("button", { class: "btn", text: "برگردان به آزاد", onclick: function () {
       var old = { st: a.st, on: a.on, to: a.to };
       save(function () { delete a.st; delete a.on; delete a.to; }, "free again: " + a.u).then(function () { close(); toast(a.u + " دوباره آزاد شد"); render(); },
         function (e) { Object.assign(a, old); toast("ذخیره نشد: " + (e.message || e)); });
     } }));
     acts.appendChild(el("button", { class: "btn ghost", text: "بستن", onclick: close }));
     m.appendChild(acts);
-    if (st === "removed" || st === "used") m.appendChild(el("p", { class: "faint", style: "font-size:12px;margin-top:10px", text: "برای قطع دسترسی یا رمز تازه: node tools/users.js remove / reset " + a.u + " --push" }));
+    if (st !== "free") m.appendChild(el("p", { class: "faint", style: "font-size:12px;margin-top:12px" }, ["قطع دسترسی یا رمز تازه: ", el("span", { class: "ltr", text: "node tools/users.js remove " + a.u + " --push" })]));
   });
 }
 function settings() {
@@ -450,21 +531,30 @@ function settings() {
     var pt = el("input", { id: "pt", type: "password", autocomplete: "off", dir: "ltr", placeholder: "github_pat_…" });
     var err = el("p", { class: "err" });
     m.appendChild(el("h2", { text: "تنظیمات" }));
-    m.appendChild(el("p", { class: "help", text: S.panelToken ? "توکن پنل ذخیره شده است. برای عوض کردنش، تازه‌اش را بگذار." : "توکن پنل هنوز نیست." }));
-    m.appendChild(el("div", { class: "help" }, [el("b", { text: "توکن پنل" }), " (داخل پنل‌ها می‌رود تا ورودها را گزارش کنند):",
-      el("ol", {}, [el("li", { text: "github.com ← Settings ← Developer settings ← Fine-grained tokens ← Generate new token" }),
-        el("li", { text: "Repository access: فقط hydra-signins" }), el("li", { text: "Permissions: فقط Issues → Read and write" }),
-        el("li", { text: "Expiration: هر چه دیرتر (وقتی تمام شود، پنل‌ها دیگر گزارش نمی‌دهند)" })])]));
-    m.appendChild(el("div", { class: "field" }, [el("label", { for: "pt", text: "توکن پنل" }), pt]));
-    m.appendChild(err);
-    var sv = el("button", { class: "btn primary", text: "ذخیره در ریپوی خصوصی" });
+    m.appendChild(el("div", { class: "sect", style: "border-top:0;margin-top:4px;padding-top:4px" }, [
+      el("h3", {}, [icon("key"), "توکن پنل", S.panelToken ? el("span", { class: "ok", style: "font-size:12.5px;font-weight:500", text: "✓ ذخیره شده" }) : el("span", { class: "warn", style: "font-size:12.5px;font-weight:500", text: "هنوز نیست" })]),
+      el("p", { class: "help", text: "این توکن داخل پنل‌ها می‌رود تا اسم و آنلاین بودن آدم‌ها اینجا بیاید." }),
+      el("ol", { class: "steps" }, [
+        el("li", {}, ["در گیت‌هاب، صفحه‌ی توکن «Hydra Studio panel sign-in reports» را باز کن و ", el("b", { text: "Regenerate token" }), " را بزن (یا یک توکن تازه بساز: فقط hydra-signins، فقط Issues: Read and write)."]),
+        el("li", { text: "دکمه‌ی کپی کنار توکن را بزن و همین‌جا Paste کن." })
+      ]),
+      el("a", { class: "btn small", href: "https://github.com/settings/personal-access-tokens", target: "_blank", rel: "noopener", style: "text-decoration:none" }, ["باز کردن توکن‌های گیت‌هاب"]),
+      el("div", { class: "field" }, [el("label", { for: "pt", text: "توکن پنل (github_pat_…)" }), pt]), err
+    ]));
+    var sv = el("button", { class: "btn primary", text: "ذخیره" });
     sv.addEventListener("click", function () {
       var t = pt.value.trim();
-      if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "توکن fine-grained باید با github_pat_ شروع شود."; return; }
-      sv.disabled = true;
+      if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "توکن پنل باید با github_pat_ شروع شود."; pt.focus(); return; }
+      sv.disabled = true; err.textContent = "";
       gh("/contents/panel-token.txt", { soft: true }).then(function (f) { return writeFile("panel-token.txt", t, f && f.sha, "panel token"); })
-        .then(function () { S.panelToken = true; close(); toast("توکن پنل ذخیره شد. نسخه‌ی بعدی پنل آن را می‌برد."); render(); },
-          function (e) { sv.disabled = false; err.textContent = "ذخیره نشد: " + (e.message || e); });
+        .then(function () { return gh("/contents/panel-token.txt", { soft: true }); })
+        .then(function (f) {
+          if (!f) throw new Error("بعد از ذخیره پیدا نشد");
+          S.panelToken = true; close(); toast("توکن پنل ذخیره شد ✓"); render();
+        }, function (e) {
+          sv.disabled = false;
+          err.textContent = e.status === 403 || e.status === 404 ? "توکنی که با آن وارد این صفحه شدی اجازه‌ی نوشتن در ریپو را ندارد. از «خروج» برو و با  gh auth token  دوباره وارد شو." : "ذخیره نشد: " + (e.message || e);
+        });
     });
     m.appendChild(el("div", { class: "actions" }, [sv,
       el("button", { class: "btn ghost", text: "خروج از این مرورگر", onclick: function () { try { localStorage.removeItem(TK); } catch (e) {} close(); login(); } }),
