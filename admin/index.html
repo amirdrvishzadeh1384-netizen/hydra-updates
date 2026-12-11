@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>حساب‌های هایدرا استودیو</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<style>
+:root {
+  --bg: #0e0f13; --panel: #16181e; --panel-2: #1c1f27; --line: #272a33; --line-2: #323642;
+  --text: #eceef3; --text-2: #a3a8b5; --text-3: #6d7280;
+  --accent: #7c6cff; --accent-2: #a89dff; --green: #3ecf8e; --amber: #f0b44c; --red: #f06a6a;
+  --r: 12px; --ease: cubic-bezier(.2,.7,.2,1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.6 Vazirmatn, Tahoma, system-ui, sans-serif; }
+body { min-height: 100vh; }
+button, input { font: inherit; color: inherit; }
+.ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+header.top { display: flex; align-items: center; gap: 8px 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.tablewrap { overflow-x: auto; border-radius: var(--r); }
+header.top h1 { font-size: 20px; margin: 0; font-weight: 700; letter-spacing: -.01em; }
+header.top .sp { flex: 1; }
+.muted { color: var(--text-2); }
+.faint { color: var(--text-3); }
+.btn { border: 1px solid var(--line-2); background: var(--panel-2); border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: background .15s, border-color .15s; white-space: nowrap; }
+.btn:hover { background: #242833; border-color: #3d4250; }
+.btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.btn.primary:hover { background: #8b7dff; }
+.btn.small { padding: 4px 10px; font-size: 12.5px; border-radius: 8px; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn.ghost:hover { background: var(--panel-2); color: var(--text); }
+.btn[disabled] { opacity: .5; cursor: default; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.card .n { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.card .l { color: var(--text-2); font-size: 12.5px; }
+.card.on .n { color: var(--green); }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+@media (max-width: 760px) { .row2 { grid-template-columns: 1fr; } }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+.box h3 { margin: 0 0 10px; font-size: 13.5px; font-weight: 600; color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: 12.5px; }
+.chip b { font-weight: 700; margin-inline-start: 6px; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 12px; }
+.seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; padding: 5px 12px; border-radius: 7px; cursor: pointer; color: var(--text-2); }
+.seg button.on { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+.search { flex: 1; min-width: 180px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+th, td { text-align: start; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-size: 12px; font-weight: 600; color: var(--text-3); background: #13151a; position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+tr.taken td { color: var(--text-3); }
+tr.taken td.who, tr.taken td.who * { color: var(--text-2); }
+tr.taken .ltr { text-decoration: none; }
+tr.free:hover td { background: #191c23; }
+.badge { display: inline-block; font-size: 11.5px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line-2); white-space: nowrap; }
+.badge.free { color: var(--green); border-color: rgba(62,207,142,.35); }
+.badge.given { color: var(--amber); border-color: rgba(240,180,76,.35); }
+.badge.used { color: var(--accent-2); border-color: rgba(168,157,255,.4); }
+.badge.removed { color: var(--red); border-color: rgba(240,106,106,.35); }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); margin-inline-end: 6px; vertical-align: middle; }
+.dot.on { background: var(--green); box-shadow: 0 0 0 3px rgba(62,207,142,.15); }
+.who .nm { color: var(--text); font-weight: 600; }
+.who .sub { font-size: 12px; color: var(--text-3); }
+.warn { color: var(--amber); font-size: 12px; }
+.more { text-align: center; margin-top: 12px; }
+.center { max-width: 460px; margin: 10vh auto; }
+.field { margin: 12px 0; }
+.field label { display: block; font-size: 12.5px; color: var(--text-2); margin-bottom: 5px; }
+.field input { width: 100%; background: var(--bg); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 12px; }
+.help { font-size: 12.5px; color: var(--text-2); }
+.help ol { padding-inline-start: 18px; margin: 6px 0; }
+.err { color: var(--red); font-size: 13px; min-height: 1.4em; margin: 6px 0; }
+.modal-bg { position: fixed; inset: 0; background: rgba(5,6,9,.6); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; transition: opacity .18s var(--ease); z-index: 10; }
+.modal-bg.show { opacity: 1; }
+.modal { background: var(--panel); border: 1px solid var(--line-2); border-radius: 16px; padding: 20px; width: 100%; max-width: 440px; transform: translateY(8px); transition: transform .2s var(--ease); }
+.modal-bg.show .modal { transform: none; }
+.modal h2 { margin: 0 0 4px; font-size: 17px; }
+.cred { background: var(--bg); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+.cred div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 3px 0; }
+.cred .ltr { font-size: 16px; font-weight: 600; letter-spacing: .02em; }
+.actions { display: flex; gap: 8px; justify-content: flex-start; margin-top: 14px; flex-wrap: wrap; }
+.toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 10px); background: #22252e; border: 1px solid var(--line-2); padding: 9px 16px; border-radius: 10px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.loading { padding: 40px; text-align: center; color: var(--text-2); }
+.devs { margin: 0; padding: 0; list-style: none; }
+.devs li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.devs li:last-child { border-bottom: 0; }
+@media (max-width: 760px) {
+  .hide-sm { display: none; } th, td { padding: 8px; } .wrap { padding: 16px 12px 48px; }
+  header.top h1 { flex-basis: 100%; } header.top .sp { display: none; } header.top .btn.primary { margin-inline-start: auto; }
+  .seg { overflow-x: auto; max-width: 100%; } .toolbar { flex-direction: column; align-items: stretch; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">در حال باز کردن…</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+// Hydra Studio accounts page. Everything lives in the PRIVATE repo below; this page only talks to api.github.com with
+// Otiner's own GitHub token (kept in this browser). See tools/admin-setup.js and extension/client/js/licence.js.
+var REPO = "amirdrvishzadeh1384-netizen/hydra-signins";
+var API = "https://api.github.com/repos/" + REPO;
+var TK = "hydra-admin-token";
+var ONLINE_MS = 24 * 3600 * 1000;
+var S = { acc: [], sha: "", reports: [], byId: {}, filter: "all", q: "", shown: 200, panelToken: false, loaded: false };
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var fa = function (n) { return Number(n).toLocaleString("fa-IR"); };
+
+function el(tag, attrs, kids) {
+  var e = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    if (k === "text") e.textContent = attrs[k];
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] !== false && attrs[k] != null) e.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+  });
+  (kids || []).forEach(function (c) { if (c != null) e.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+  return e;
+}
+function toast(m) { var t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+
+// ---------------------------------------------------------------- GitHub
+function token() { try { return localStorage.getItem(TK) || ""; } catch (e) { return ""; } }
+function gh(path, opt) {
+  opt = opt || {};
+  return fetch(API + path, { method: opt.method || "GET", cache: "no-store",
+    headers: Object.assign({ "Authorization": "Bearer " + token(), "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opt.body ? { "Content-Type": "application/json" } : {}),
+    body: opt.body ? JSON.stringify(opt.body) : undefined }).then(function (r) {
+      if (r.status === 404 && opt.soft) return null;
+      if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+      return r.status === 204 ? null : r.json();
+    });
+}
+function b64dec(b) { var s = atob(String(b).replace(/\s+/g, "")), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+function b64enc(text) { var u = new TextEncoder().encode(text), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function readFile(name) {
+  return gh("/contents/" + name, { soft: true }).then(function (j) { return j ? { sha: j.sha, text: new TextDecoder().decode(b64dec(j.content)) } : null; });
+}
+function writeFile(name, text, sha, msg) {
+  return gh("/contents/" + name, { method: "PUT", body: Object.assign({ message: msg, content: b64enc(text) }, sha ? { sha: sha } : {}) });
+}
+function allIssues() {
+  var out = [];
+  function page(n) {
+    return gh("/issues?state=all&per_page=100&page=" + n).then(function (a) {
+      out = out.concat(a.filter(function (x) { return !x.pull_request; }));
+      return a.length === 100 && n < 100 ? page(n + 1) : out;
+    });
+  }
+  return page(1);
+}
+
+// ---------------------------------------------------------------- crypto (same as licence.js)
+var subtle = crypto.subtle;
+function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join(""); }
+function idOf(u) { return subtle.digest("SHA-256", new TextEncoder().encode("hydra-user:" + String(u).trim().toLowerCase())).then(function (h) { return hex(h).slice(0, 40); }); }
+function proofOf(id, pw) {
+  return subtle.importKey("raw", new TextEncoder().encode("hydra-used:" + pw), { name: "HMAC", hash: "SHA-256" }, false, ["sign"])
+    .then(function (k) { return subtle.sign("HMAC", k, new TextEncoder().encode(id)); }).then(function (s) { return hex(s).slice(0, 32); });
+}
+function importPriv(pem) {
+  var b = pem.replace(/-----[^-]+-----/g, "").replace(/\s+/g, "");
+  return subtle.importKey("pkcs8", b64dec(b), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["decrypt"]);
+}
+function unseal(priv, e) {
+  return subtle.decrypt({ name: "RSA-OAEP" }, priv, b64dec(e.k)).then(function (raw) {
+    return subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
+  }).then(function (k) { return subtle.decrypt({ name: "AES-GCM", iv: b64dec(e.i) }, k, b64dec(e.c)); })
+    .then(function (p) { return JSON.parse(new TextDecoder().decode(p)); });
+}
+
+// ---------------------------------------------------------------- load
+function load() {
+  $("#app").innerHTML = '<div class="loading">در حال خواندن حساب‌ها و ورودها از گیت‌هاب…</div>';
+  return Promise.all([readFile("accounts.json"), readFile("admin-key.pem"), allIssues(), gh("/contents/panel-token.txt", { soft: true })]).then(function (r) {
+    if (!r[0]) throw Object.assign(new Error("noacc"), { kind: "noacc" });
+    var j = JSON.parse(r[0].text);
+    S.acc = j.accounts || []; S.sha = r[0].sha; S.panelToken = !!r[3];
+    return Promise.all(S.acc.map(function (a) { return idOf(a.u).then(function (id) { a.id = id; S.byId[id] = a; }); }))
+      .then(function () { return r[1] ? importPriv(r[1].text) : null; })
+      .then(function (priv) { return readReports(r[2], priv); });
+  }).then(function () { S.loaded = true; render(); }, function (e) {
+    if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(TK); } catch (x) {} return login("گیت‌هاب این توکن را نپذیرفت (منقضی شده یا دسترسی ندارد). یک توکن تازه بگذار."); }
+    if (e.status === 404) return login("به ریپوی " + REPO + " دسترسی نیست. توکن باید به این ریپو دسترسی داشته باشد.");
+    if (e.kind === "noacc") { $("#app").innerHTML = ""; $("#app").appendChild(el("div", { class: "center box" }, [el("h3", { text: "هنوز لیست حساب‌ها اینجا نیست" }), el("p", { class: "help", text: "یک بار روی مک این را بزن، بعد این صفحه را تازه کن:" }), el("p", { class: "ltr", text: "node tools/admin-setup.js" })])); return; }
+    $("#app").innerHTML = ""; $("#app").appendChild(el("div", { class: "center box" }, [el("h3", { text: "خواندن نشد" }), el("p", { class: "err", text: String(e.message || e) }), el("button", { class: "btn", text: "دوباره", onclick: load })]));
+  });
+}
+function readReports(issues, priv) {
+  S.reports = [];
+  S.acc.forEach(function (a) { a.devs = []; });
+  return Promise.all(issues.map(function (it) {
+    var b = null; try { b = JSON.parse(it.body || ""); } catch (e) {}
+    if (!b || typeof b.id !== "string") return null;
+    var a = S.byId[b.id]; if (!a) return null;
+    var dev = { d: String(b.d || "?"), at: b.at || it.created_at, seen: b.seen || it.updated_at, ver: b.ver || "", n: it.number, ok: false, name: null };
+    var checks = [];
+    if (b.p && a.pw) checks.push(proofOf(b.id, a.pw).then(function (p) { dev.ok = p === b.p; }));
+    if (b.enc && priv) checks.push(unseal(priv, b.enc).then(function (p) { dev.name = p; }, function () {}));
+    return Promise.all(checks).then(function () { a.devs.push(dev); S.reports.push(dev); });
+  })).then(function () {
+    S.acc.forEach(function (a) { a.devs.sort(function (x, y) { return String(y.seen).localeCompare(String(x.seen)); }); });
+  });
+}
+
+// ---------------------------------------------------------------- state of one account
+function stateOf(a) {
+  if (a.st === "removed") return "removed";
+  if (a.devs && a.devs.length) return "used";
+  if (a.st === "given") return "given";
+  return "free";
+}
+var LABEL = { free: "آزاد", given: "داده شده", used: "وارد شده", removed: "حذف شده" };
+function isOnline(a) { return (a.devs || []).some(function (d) { return Date.now() - Date.parse(d.seen) < ONLINE_MS; }); }
+function lastSeen(a) { return (a.devs || []).reduce(function (m, d) { var t = Date.parse(d.seen) || 0; return t > m ? t : m; }, 0); }
+function owner(a) { var d = (a.devs || []).find(function (x) { return x.name; }); return d ? d.name : null; }
+function ago(t) {
+  if (!t) return "";
+  var s = (Date.now() - t) / 1000;
+  if (s < 90) return "همین حالا";
+  if (s < 3600) return fa(Math.round(s / 60)) + " دقیقه پیش";
+  if (s < 86400) return fa(Math.round(s / 3600)) + " ساعت پیش";
+  if (s < 86400 * 45) return fa(Math.round(s / 86400)) + " روز پیش";
+  return new Date(t).toLocaleDateString("fa-IR");
+}
+var TZ = { "Asia/Tehran": "ایران", "Asia/Dubai": "امارات", "Europe/Istanbul": "ترکیه", "Asia/Baghdad": "عراق", "Asia/Kabul": "افغانستان",
+  "Europe/London": "انگلستان", "Europe/Berlin": "آلمان", "Europe/Paris": "فرانسه", "Europe/Amsterdam": "هلند", "Europe/Stockholm": "سوئد",
+  "America/Toronto": "کانادا (تورنتو)", "America/Vancouver": "کانادا (ونکوور)", "America/New_York": "آمریکا (شرق)", "America/Los_Angeles": "آمریکا (غرب)",
+  "Australia/Sydney": "استرالیا", "Asia/Yerevan": "ارمنستان", "Asia/Tbilisi": "گرجستان", "Asia/Baku": "آذربایجان", "Asia/Muscat": "عمان", "Asia/Qatar": "قطر" };
+function place(tz) { return tz ? (TZ[tz] || tz.split("/").pop().replace(/_/g, " ")) : "نامشخص"; }
+
+// ---------------------------------------------------------------- save (marks given / free) with retry on a newer file
+function save(change, msg) {
+  change(S.acc);
+  var body = JSON.stringify({ v: 1, updated: new Date().toISOString(), accounts: S.acc.map(function (a) {
+    var o = { u: a.u, pw: a.pw }; if (a.to) o.to = a.to; if (a.on) o.on = a.on; if (a.st) o.st = a.st; return o;
+  }) }).replace(/\},\{/g, "},\n{");
+  return writeFile("accounts.json", body, S.sha, msg).then(function (r) { S.sha = r.content.sha; }, function (e) {
+    if (e.status !== 409 && e.status !== 422) throw e;
+    // someone (another tab / device) saved first: take theirs, apply the change again
+    return readFile("accounts.json").then(function (f) {
+      var fresh = JSON.parse(f.text).accounts || [], map = {};
+      fresh.forEach(function (x) { map[x.u] = x; });
+      S.acc.forEach(function (a) { var x = map[a.u]; if (x) { a.to = x.to; a.on = x.on; a.st = x.st; } });
+      S.sha = f.sha;
+      return save(change, msg);
+    });
+  });
+}
+function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+// ---------------------------------------------------------------- views
+function login(msg) {
+  var app = $("#app"); app.innerHTML = "";
+  var inp = el("input", { id: "tok", type: "password", autocomplete: "off", spellcheck: "false", dir: "ltr", placeholder: "github_pat_…" });
+  var err = el("p", { class: "err", text: msg || "" });
+  var f = el("form", { class: "center box", onsubmit: function (ev) {
+    ev.preventDefault();
+    var t = inp.value.trim();
+    if (!/^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "این شبیه توکن گیت‌هاب نیست. باید با github_pat_ یا gho_ شروع شود."; inp.focus(); return; }
+    try { localStorage.setItem(TK, t); } catch (e) {}
+    load();
+  } }, [
+    el("h3", { text: "حساب‌های هایدرا استودیو" }),
+    el("p", { class: "help", text: "برای باز شدن، توکن گیت‌هاب خودت را یک بار اینجا بگذار. فقط در همین مرورگر می‌ماند." }),
+    el("div", { class: "field" }, [el("label", { for: "tok", text: "توکن گیت‌هاب" }), inp]),
+    err,
+    el("button", { class: "btn primary", type: "submit", text: "باز کن" }),
+    el("div", { class: "help", style: "margin-top:14px" }, [
+      el("b", { text: "سریع‌ترین راه: " }), "در ترمینال مک بزن ", el("span", { class: "ltr", text: "gh auth token | pbcopy" }), " و همین‌جا Paste کن.",
+      el("br"), el("span", { class: "faint", text: "یا یک توکن fine-grained بساز: فقط ریپوی hydra-signins، دسترسی Contents: Read and write و Issues: Read-only." })
+    ])
+  ]);
+  app.appendChild(f); setTimeout(function () { inp.focus(); }, 30);
+}
+
+function render() {
+  var app = $("#app"); app.innerHTML = "";
+  var c = { free: 0, given: 0, used: 0, removed: 0 }, online = 0, week = 0, places = {}, vers = {};
+  S.acc.forEach(function (a) {
+    c[stateOf(a)]++;
+    if (isOnline(a)) online++;
+    if (Date.now() - lastSeen(a) < 7 * 86400000) week++;
+    (a.devs || []).forEach(function (d) {
+      var p = place(d.name && d.name.tz); places[p] = (places[p] || 0) + 1;
+      if (d.ver && Date.now() - Date.parse(d.seen) < 30 * 86400000) vers[d.ver] = (vers[d.ver] || 0) + 1;
+    });
+  });
+  app.appendChild(el("header", { class: "top" }, [
+    el("h1", { text: "حساب‌های هایدرا استودیو" }), el("span", { class: "sp" }),
+    el("button", { class: "btn ghost", text: "تازه کن", onclick: load }),
+    el("button", { class: "btn ghost", text: "تنظیمات", onclick: settings }),
+    el("button", { class: "btn primary", text: "برداشتن حساب بعدی", onclick: function () { take(null); } })
+  ]));
+  if (!S.panelToken) app.appendChild(el("p", { class: "warn", text: "توکن پنل هنوز ذخیره نشده: تا وقتی نباشد پنل‌ها نمی‌توانند ورودشان را اینجا گزارش کنند. از «تنظیمات» بگذارش." }));
+  function card(n, l, cls) { return el("div", { class: "card" + (cls ? " " + cls : "") }, [el("div", { class: "n", text: fa(n) }), el("div", { class: "l", text: l })]); }
+  app.appendChild(el("div", { class: "cards" }, [
+    card(S.acc.length, "همه‌ی حساب‌ها"), card(c.free, "آزاد"), card(c.given + c.used, "داده شده"),
+    card(c.used, "وارد پنل شده‌اند"), card(online, "فعال در ۲۴ ساعت گذشته", "on"), card(week, "فعال در ۷ روز گذشته")
+  ]));
+  function chips(obj, empty) {
+    var k = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
+    return k.length ? el("div", { class: "chips" }, k.map(function (x) { return el("span", { class: "chip" }, [el("bdi", { text: x }), el("b", { text: fa(obj[x]) })]); })) : el("p", { class: "faint", text: empty });
+  }
+  app.appendChild(el("div", { class: "row2" }, [
+    el("div", { class: "box" }, [el("h3", { text: "کجا هستند (از منطقه‌ی زمانی کامپیوترشان)" }), chips(places, "هنوز کسی وارد نشده.")]),
+    el("div", { class: "box" }, [el("h3", { text: "نسخه‌ای که دارند (۳۰ روز گذشته)" }), chips(vers, "هنوز گزارشی نیست.")])
+  ]));
+
+  var search = el("input", { class: "search", type: "search", placeholder: "جست‌وجو: نام کاربری، اسم، تلفن…", value: S.q,
+    oninput: function () { S.q = search.value; S.shown = 200; drawRows(); } });
+  var seg = el("div", { class: "seg", role: "tablist" }, [["all", "همه"], ["free", "آزاد"], ["given", "داده شده"], ["used", "وارد شده"], ["online", "فعال"], ["removed", "حذف شده"]].map(function (f) {
+    return el("button", { class: S.filter === f[0] ? "on" : "", role: "tab", "aria-selected": S.filter === f[0] ? "true" : "false", text: f[1],
+      onclick: function () { S.filter = f[0]; S.shown = 200; render(); } });
+  }));
+  app.appendChild(el("div", { class: "toolbar" }, [seg, search]));
+  var tbody = el("tbody");
+  app.appendChild(el("div", { class: "tablewrap" }, [el("table", {}, [el("thead", {}, [el("tr", {}, [
+    el("th", { text: "نام کاربری" }), el("th", { text: "رمز" }), el("th", { text: "وضعیت" }), el("th", { text: "مال چه کسی" }),
+    el("th", { class: "hide-sm", text: "کجا" }), el("th", { class: "hide-sm", text: "آخرین بار" }), el("th", { text: "" })])]), tbody])]));
+  var more = el("div", { class: "more" });
+  app.appendChild(more);
+
+  function drawRows() {
+    tbody.innerHTML = ""; more.innerHTML = "";
+    var q = S.q.trim().toLowerCase();
+    var list = S.acc.filter(function (a) {
+      var st = stateOf(a), f = S.filter;
+      if (f === "online" ? !isOnline(a) : f === "given" ? (st !== "given" && st !== "used") : (f !== "all" && f !== st)) return false;
+      if (!q) return true;
+      var o = owner(a), hay = [a.u, a.to || "", o ? o.f + " " + o.l + " " + (o.ph || "") : ""].join(" ").toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    list.slice(0, S.shown).forEach(function (a) { tbody.appendChild(rowOf(a)); });
+    if (!list.length) tbody.appendChild(el("tr", {}, [el("td", { colspan: "7", class: "faint", style: "text-align:center;padding:28px", text: "چیزی پیدا نشد." })]));
+    if (list.length > S.shown) more.appendChild(el("button", { class: "btn", text: "نمایش بیشتر (" + fa(list.length - S.shown) + " تای دیگر)", onclick: function () { S.shown += 400; drawRows(); } }));
+  }
+  drawRows();
+}
+
+function rowOf(a) {
+  var st = stateOf(a), o = owner(a), seen = lastSeen(a), dev0 = (a.devs || [])[0];
+  var who = el("td", { class: "who" });
+  if (o) {
+    who.appendChild(el("div", { class: "nm", text: o.f + " " + o.l }));
+    var sub = [o.ph ? o.ph : null, a.to && a.to !== o.f + " " + o.l ? "داده شد به: " + a.to : null].filter(Boolean).join(" · ");
+    if (sub) who.appendChild(el("div", { class: "sub", text: sub }));
+  } else if (a.to) who.appendChild(el("div", { text: a.to }));
+  else if (st === "used") who.appendChild(el("span", { class: "faint", text: "بی‌نام (نسخه‌ی قدیمی پنل)" }));
+  if ((a.devs || []).length > 1) who.appendChild(el("div", { class: "warn", text: fa(a.devs.length) + " کامپیوتر" }));
+  if ((a.devs || []).some(function (d) { return !d.ok; })) who.appendChild(el("div", { class: "warn", text: "یک گزارش تأیید نشد" }));
+  var acts = el("td", { style: "text-align:end" });
+  if (st === "free") acts.appendChild(el("button", { class: "btn small", text: "بده", onclick: function () { take(a); } }));
+  else acts.appendChild(el("button", { class: "btn small ghost", text: "جزئیات", onclick: function () { details(a); } }));
+  return el("tr", { class: st === "free" ? "free" : "taken" }, [
+    el("td", {}, [el("span", { class: "ltr", text: a.u })]),
+    el("td", {}, [el("span", { class: "ltr", text: st === "free" ? a.pw : "••••-••••-••••" })]),
+    el("td", {}, [isOnline(a) ? el("span", { class: "dot on", title: "فعال در ۲۴ ساعت گذشته" }) : null, el("span", { class: "badge " + st, text: LABEL[st] })]),
+    who,
+    el("td", { class: "hide-sm", text: o ? place(o.tz) : "" }),
+    el("td", { class: "hide-sm", text: seen ? ago(seen) : (a.on ? "داده شد " + new Date(a.on).toLocaleDateString("fa-IR") : "") }),
+    acts
+  ]);
+}
+
+// ---------------------------------------------------------------- dialogs
+function modal(build) {
+  var bg = el("div", { class: "modal-bg", onclick: function (ev) { if (ev.target === bg) close(); } }), m = el("div", { class: "modal", role: "dialog", "aria-modal": "true" });
+  bg.appendChild(m); document.body.appendChild(bg); requestAnimationFrame(function () { bg.classList.add("show"); });
+  var last = document.activeElement;
+  function key(ev) { if (ev.key === "Escape") close(); }
+  document.addEventListener("keydown", key);
+  function close() { document.removeEventListener("keydown", key); bg.classList.remove("show"); setTimeout(function () { bg.remove(); if (last && last.focus) last.focus(); }, 200); }
+  build(m, close);
+  var f = m.querySelector("input, button"); if (f) setTimeout(function () { f.focus(); }, 30);
+}
+function copy(text, what) {
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(what + " کپی شد"); }, function () { toast("کپی نشد؛ دستی انتخاب کن"); });
+}
+// hand out an account: the next free one, or the one clicked
+function take(a) {
+  a = a || S.acc.filter(function (x) { return stateOf(x) === "free"; })[0];
+  if (!a) { toast("حساب آزادی نمانده. با  node tools/users.js batch 500 --push  بیشتر بساز."); return; }
+  modal(function (m, close) {
+    var to = el("input", { id: "to", type: "text", maxlength: "60", placeholder: "مثلاً علی رضایی (اختیاری)" });
+    var go = el("button", { class: "btn primary", text: "دادم، خاکستری‌اش کن" });
+    m.appendChild(el("h2", { text: "دادن حساب" }));
+    m.appendChild(el("p", { class: "help", text: "این‌ها را برای آن شخص بفرست. وقتی وارد پنل شود، اسم و فامیلش را خودش می‌نویسد و اینجا می‌آید." }));
+    m.appendChild(el("div", { class: "cred" }, [
+      el("div", {}, [el("span", { class: "muted", text: "نام کاربری" }), el("span", { class: "ltr", text: a.u })]),
+      el("div", {}, [el("span", { class: "muted", text: "رمز" }), el("span", { class: "ltr", text: a.pw })])
+    ]));
+    m.appendChild(el("div", { class: "field" }, [el("label", { for: "to", text: "به چه کسی می‌دهی؟" }), to]));
+    var err = el("p", { class: "err" });
+    m.appendChild(err);
+    go.addEventListener("click", function () {
+      go.disabled = true; go.textContent = "در حال ذخیره…";
+      var who = to.value.trim();
+      save(function () { a.st = "given"; a.on = today(); if (who) a.to = who; }, "given: " + a.u).then(function () {
+        close(); toast(a.u + " داده شد"); render();
+      }, function (e) { go.disabled = false; go.textContent = "دادم، خاکستری‌اش کن"; err.textContent = "ذخیره نشد: " + (e.message || e); a.st = undefined; a.on = undefined; a.to = undefined; });
+    });
+    m.appendChild(el("div", { class: "actions" }, [
+      el("button", { class: "btn", text: "کپی هر دو", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } }),
+      go, el("button", { class: "btn ghost", text: "بستن", onclick: close })
+    ]));
+  });
+}
+function details(a) {
+  var st = stateOf(a);
+  modal(function (m, close) {
+    m.appendChild(el("h2", {}, [el("span", { class: "ltr", text: a.u })]));
+    m.appendChild(el("p", { class: "help" }, [el("span", { class: "badge " + st, text: LABEL[st] }), a.to ? "  داده شد به: " + a.to : "", a.on ? "  (" + new Date(a.on).toLocaleDateString("fa-IR") + ")" : ""]));
+    m.appendChild(el("div", { class: "cred" }, [
+      el("div", {}, [el("span", { class: "muted", text: "نام کاربری" }), el("span", { class: "ltr", text: a.u })]),
+      el("div", {}, [el("span", { class: "muted", text: "رمز" }), el("span", { class: "ltr", text: a.pw })])
+    ]));
+    if ((a.devs || []).length) {
+      m.appendChild(el("h3", { style: "font-size:13px;margin:12px 0 4px;color:var(--text-2)", text: "کامپیوترهایی که با این حساب وارد شده‌اند" }));
+      m.appendChild(el("ul", { class: "devs" }, a.devs.map(function (d) {
+        var n = d.name;
+        return el("li", {}, [
+          el("div", { class: "nm", text: n ? n.f + " " + n.l + (n.ph ? " · " + n.ph : "") : "بی‌نام" }),
+          el("div", { class: "faint", style: "font-size:12px", text: [place(n && n.tz), "اولین ورود " + new Date(d.at).toLocaleDateString("fa-IR"), "آخرین بار " + ago(Date.parse(d.seen)), d.ver ? "نسخه " + d.ver : "", d.ok ? "" : "تأیید نشده"].filter(Boolean).join(" · ") })
+        ]);
+      })));
+    }
+    var acts = el("div", { class: "actions" }, [el("button", { class: "btn", text: "کپی نام کاربری و رمز", onclick: function () { copy("Hydra Studio\nUsername: " + a.u + "\nPassword: " + a.pw, "نام کاربری و رمز"); } })]);
+    if (st === "given") acts.appendChild(el("button", { class: "btn ghost", text: "برگردان به آزاد", onclick: function () {
+      var old = { st: a.st, on: a.on, to: a.to };
+      save(function () { delete a.st; delete a.on; delete a.to; }, "free again: " + a.u).then(function () { close(); toast(a.u + " دوباره آزاد شد"); render(); },
+        function (e) { Object.assign(a, old); toast("ذخیره نشد: " + (e.message || e)); });
+    } }));
+    acts.appendChild(el("button", { class: "btn ghost", text: "بستن", onclick: close }));
+    m.appendChild(acts);
+    if (st === "removed" || st === "used") m.appendChild(el("p", { class: "faint", style: "font-size:12px;margin-top:10px", text: "برای قطع دسترسی یا رمز تازه: node tools/users.js remove / reset " + a.u + " --push" }));
+  });
+}
+function settings() {
+  modal(function (m, close) {
+    var pt = el("input", { id: "pt", type: "password", autocomplete: "off", dir: "ltr", placeholder: "github_pat_…" });
+    var err = el("p", { class: "err" });
+    m.appendChild(el("h2", { text: "تنظیمات" }));
+    m.appendChild(el("p", { class: "help", text: S.panelToken ? "توکن پنل ذخیره شده است. برای عوض کردنش، تازه‌اش را بگذار." : "توکن پنل هنوز نیست." }));
+    m.appendChild(el("div", { class: "help" }, [el("b", { text: "توکن پنل" }), " (داخل پنل‌ها می‌رود تا ورودها را گزارش کنند):",
+      el("ol", {}, [el("li", { text: "github.com ← Settings ← Developer settings ← Fine-grained tokens ← Generate new token" }),
+        el("li", { text: "Repository access: فقط hydra-signins" }), el("li", { text: "Permissions: فقط Issues → Read and write" }),
+        el("li", { text: "Expiration: هر چه دیرتر (وقتی تمام شود، پنل‌ها دیگر گزارش نمی‌دهند)" })])]));
+    m.appendChild(el("div", { class: "field" }, [el("label", { for: "pt", text: "توکن پنل" }), pt]));
+    m.appendChild(err);
+    var sv = el("button", { class: "btn primary", text: "ذخیره در ریپوی خصوصی" });
+    sv.addEventListener("click", function () {
+      var t = pt.value.trim();
+      if (!/^github_pat_[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "توکن fine-grained باید با github_pat_ شروع شود."; return; }
+      sv.disabled = true;
+      gh("/contents/panel-token.txt", { soft: true }).then(function (f) { return writeFile("panel-token.txt", t, f && f.sha, "panel token"); })
+        .then(function () { S.panelToken = true; close(); toast("توکن پنل ذخیره شد. نسخه‌ی بعدی پنل آن را می‌برد."); render(); },
+          function (e) { sv.disabled = false; err.textContent = "ذخیره نشد: " + (e.message || e); });
+    });
+    m.appendChild(el("div", { class: "actions" }, [sv,
+      el("button", { class: "btn ghost", text: "خروج از این مرورگر", onclick: function () { try { localStorage.removeItem(TK); } catch (e) {} close(); login(); } }),
+      el("button", { class: "btn ghost", text: "بستن", onclick: close })]));
+  });
+}
+
+if (token()) load(); else login();
+</script>
+</body>
+</html>
