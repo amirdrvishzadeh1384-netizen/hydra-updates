@@ -141,6 +141,7 @@ svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width:
   .hero { padding: 18px; border-radius: 18px; }
   input { font-size: 16px !important; } /* below 16px an iPhone zooms the page on every tap in a field */
   .center { margin: 3vh auto; padding: 20px; }
+  .phonebtn { display: none; } /* this IS the phone */
 }
 .qr { background: #fff; border-radius: 16px; padding: 14px; width: 260px; max-width: 100%; margin: 14px auto; }
 .qr svg { display: block; width: 100%; height: auto; stroke: none; fill: #000; }
@@ -235,7 +236,7 @@ function load() {
     return Promise.all(S.acc.map(function (a) { return idOf(a.u).then(function (id) { a.id = id; S.byId[id] = a; }); }))
       .then(function () { return r[1] ? importPriv(r[1].text) : null; })
       .then(function (priv) { return readReports(r[2], priv); });
-  }).then(function () { S.loaded = true; render(); }, function (e) {
+  }).then(function () { S.loaded = true; render(); if (WANT_QR) { WANT_QR = false; phoneBox(); } }, function (e) {
     if (e.status === 401 || e.status === 403) { try { localStorage.removeItem(TK); } catch (x) {} return login("گیت‌هاب این توکن را نپذیرفت (منقضی شده یا دسترسی ندارد). یک توکن تازه بگذار."); }
     if (e.status === 404) return login("به ریپوی " + REPO + " دسترسی نیست. توکن باید به این ریپو دسترسی داشته باشد.");
     if (e.kind === "noacc") { $("#app").innerHTML = ""; $("#app").appendChild(el("div", { class: "center box" }, [el("h3", { text: "هنوز لیست حساب‌ها اینجا نیست" }), el("p", { class: "help", text: "یک بار روی مک این را بزن، بعد این صفحه را تازه کن:" }), el("p", { class: "ltr", text: "node tools/admin-setup.js" })])); return; }
@@ -436,7 +437,7 @@ function login(msg, linked) {
     logo(),
     el("h2", { text: "حساب‌های هایدرا استودیو" }),
     el("p", { class: "help", text: linked ? "کلید از کامپیوترت رسید. «باز کن» را بزن." : "فقط یک بار: توکن گیت‌هاب خودت را بگذار. در همین مرورگر می‌ماند و فقط به خود گیت‌هاب فرستاده می‌شود." }),
-    linked ? null : el("p", { class: "help", style: "margin-bottom:0" }, [el("b", { text: "روی گوشی: " }), "همین صفحه را روی کامپیوتر باز کن، دکمه‌ی گوشی را در بالای صفحه بزن و کد را با دوربین گوشی بگیر."]),
+    linked ? null : el("p", { class: "help", style: "margin-bottom:0" }, [el("b", { text: "روی گوشی: " }), "اول روی کامپیوتر وارد همین صفحه شو. بعد دکمه‌ی زرد «باز کردن روی گوشی» بالای صفحه را بزن و کد را با دوربین گوشی بگیر."]),
     linked ? null : el("p", { class: "help", style: "margin-bottom:0" }, [el("b", { text: "روی مک:" })]),
     linked ? null : el("ol", { class: "steps" }, [
       el("li", {}, ["در ترمینال بزن: ", el("span", { class: "ltr", text: "gh auth token | pbcopy" })]),
@@ -465,7 +466,7 @@ function render() {
     logo(),
     el("div", {}, [el("h1", { text: "حساب‌های هایدرا استودیو" }), el("div", { class: "sub", text: fa(S.acc.length) + " حساب · " + fa(c.used) + " نفر وارد شده‌اند" })]),
     el("span", { class: "sp" }), rb,
-    el("button", { class: "ibtn", title: "باز کردن روی گوشی", "aria-label": "باز کردن روی گوشی", onclick: phoneBox }, [icon("phone")]),
+    el("button", { class: "btn primary phonebtn", "aria-label": "باز کردن روی گوشی", onclick: phoneBox }, [icon("phone"), "باز کردن روی گوشی"]),
     el("button", { class: "ibtn", title: "تنظیمات", "aria-label": "تنظیمات", onclick: settings }, [icon("gear")])
   ]));
   if (!S.panelToken) app.appendChild(el("div", { class: "callout" }, [icon("key"),
@@ -667,6 +668,7 @@ function settings() {
   });
 }
 
+var WANT_QR = location.hash === "#phone";   // …/admin/#phone goes straight to the QR code (after the sign-in, if there is none yet)
 var LINKED = tokenFromLink();
 if (LINKED) login("", LINKED); else if (token()) load(); else login();
 </script>
