@@ -139,7 +139,12 @@ svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width:
   .give { flex-direction: column; }
   .item .when { display: none; }
   .hero { padding: 18px; border-radius: 18px; }
+  input { font-size: 16px !important; } /* below 16px an iPhone zooms the page on every tap in a field */
+  .center { margin: 3vh auto; padding: 20px; }
 }
+.qr { background: #fff; border-radius: 16px; padding: 14px; width: 260px; max-width: 100%; margin: 14px auto; }
+.qr svg { display: block; width: 100%; height: auto; stroke: none; fill: #000; }
+.sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -308,6 +313,7 @@ var ICON = {
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
   key: '<svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>',
   pin: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'
 };
 function icon(n) { var s = document.createElement("span"); s.style.display = "inline-flex"; s.innerHTML = ICON[n]; return s; }
@@ -319,32 +325,130 @@ function avatar(name, on) {
   var h = HUES[s % HUES.length];
   return el("div", { class: "av" + (on ? " on" : ""), style: "background:hsl(" + h + " 70% 22%);color:hsl(" + h + " 90% 78%)", text: name.trim().charAt(0) });
 }
+// ---------------------------------------------------------------- phone sign-in
+// The signed-in computer shows a QR code of this page's address + "#t=<token>". The part after # is never sent to a server;
+// the phone takes it out of the address at once and puts it in the sign-in form, so its password manager can keep it.
+var TOKEN_RE = /^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/;
+function tokenFromLink() {
+  var m = /^#t=([A-Za-z0-9_]+)$/.exec(location.hash);
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  return m && TOKEN_RE.test(m[1]) ? m[1] : "";
+}
+// QR code, byte mode, error correction L, versions 1-9 (up to 230 bytes). Returns rows of 0/1.
+function qrOf(text) {
+  var data = Array.from(new TextEncoder().encode(text)), TOTAL = [26, 44, 70, 100, 134, 172, 196, 242, 292], EC = [7, 10, 15, 20, 26, 18, 20, 24, 30], BL = [1, 1, 1, 1, 1, 2, 2, 2, 2];
+  var v = 1; while (v <= 9 && data.length + 2 > TOTAL[v - 1] - EC[v - 1] * BL[v - 1]) v++;
+  if (v > 9) throw new Error("QR: too long");
+  var n = 17 + 4 * v, ec = EC[v - 1], nb = BL[v - 1], cap = TOTAL[v - 1] - ec * nb, i, j, k;
+  // data: mode 0100, 8 bit length, bytes, terminator, padding
+  var cw = [0x40 | data.length >> 4], prev = data.length & 15;
+  data.forEach(function (b) { cw.push(prev << 4 | b >> 4); prev = b & 15; });
+  cw.push(prev << 4);
+  for (i = 0; cw.length < cap; i++) cw.push(i % 2 ? 0x11 : 0xEC);
+  // Reed-Solomon
+  function mul(x, y) { var z = 0; for (var q = 7; q >= 0; q--) { z = z << 1 ^ (z >> 7) * 0x11D; z ^= (y >> q & 1) * x; } return z; }
+  var gen = []; for (i = 0; i < ec - 1; i++) gen.push(0); gen.push(1);
+  for (i = 0, k = 1; i < ec; i++) { for (j = 0; j < ec; j++) { gen[j] = mul(gen[j], k); if (j + 1 < ec) gen[j] ^= gen[j + 1]; } k = mul(k, 2); }
+  var blocks = [], short = nb - cap % nb, len = Math.floor(cap / nb), at = 0;
+  for (i = 0; i < nb; i++) {
+    var d = cw.slice(at, at += len + (i < short ? 0 : 1)), r = gen.map(function () { return 0; });
+    d.forEach(function (b) { var f = b ^ r.shift(); r.push(0); gen.forEach(function (g, q) { r[q] ^= mul(g, f); }); });
+    blocks.push({ d: d, r: r });
+  }
+  var out = [];
+  for (i = 0; i <= len; i++) blocks.forEach(function (b) { if (i < b.d.length) out.push(b.d[i]); });
+  for (i = 0; i < ec; i++) blocks.forEach(function (b) { out.push(b.r[i]); });
+  // fixed patterns
+  var m = [], fx = []; for (i = 0; i < n; i++) { m.push(new Array(n).fill(0)); fx.push(new Array(n).fill(0)); }
+  function set(x, y, on) { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = on ? 1 : 0; fx[y][x] = 1; } }
+  for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) { for (var y = -4; y <= 4; y++) for (var x = -4; x <= 4; x++) { var q = Math.max(Math.abs(x), Math.abs(y)); set(c[0] + x, c[1] + y, q !== 2 && q !== 4); } });
+  var pos = v === 1 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2, n - 7];
+  pos.forEach(function (cx, a) { pos.forEach(function (cy, b) {
+    var L = pos.length - 1; if ((a === 0 && b === 0) || (a === 0 && b === L) || (a === L && b === 0)) return;
+    for (var y = -2; y <= 2; y++) for (var x = -2; x <= 2; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  }); });
+  function format(mask) {
+    var f = 1 << 3 | mask, e = f, q; for (q = 0; q < 10; q++) e = e << 1 ^ (e >> 9) * 0x537;   // level L = 01
+    var bits = (f << 10 | e) ^ 0x5412, bit = function (z) { return bits >> z & 1; };
+    for (q = 0; q <= 5; q++) set(8, q, bit(q));
+    set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+    for (q = 9; q < 15; q++) set(14 - q, 8, bit(q));
+    for (q = 0; q < 8; q++) set(n - 1 - q, 8, bit(q));
+    for (q = 8; q < 15; q++) set(8, n - 15 + q, bit(q));
+    set(8, n - 8, 1);
+  }
+  format(0);
+  if (v >= 7) {
+    var e = v; for (i = 0; i < 12; i++) e = e << 1 ^ (e >> 11) * 0x1F25;
+    var vb = v << 12 | e;
+    for (i = 0; i < 18; i++) { var a = n - 11 + i % 3, b = Math.floor(i / 3); set(a, b, vb >> i & 1); set(b, a, vb >> i & 1); }
+  }
+  // the zigzag
+  i = 0;
+  for (var right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (var t = 0; t < n; t++) for (j = 0; j < 2; j++) {
+      var x = right - j, y = (right + 1 & 2) === 0 ? n - 1 - t : t;
+      if (!fx[y][x]) { if (i < out.length * 8) m[y][x] = out[i >> 3] >> 7 - (i & 7) & 1; i++; }
+    }
+  }
+  // mask 0 (checkerboard); every reader takes any of the eight masks
+  for (y = 0; y < n; y++) for (x = 0; x < n; x++) if (!fx[y][x] && (x + y) % 2 === 0) m[y][x] ^= 1;
+  return m;
+}
+function qrSvg(text) {
+  var m = qrOf(text), n = m.length, p = "";
+  m.forEach(function (row, y) { row.forEach(function (on, x) { if (on) p += "M" + x + " " + y + "h1v1h-1z"; }); });
+  return '<svg viewBox="-2 -2 ' + (n + 4) + " " + (n + 4) + '" shape-rendering="crispEdges" role="img" aria-label="کد QR ورود با گوشی"><path d="' + p + '"/></svg>';
+}
+function phoneBox() {
+  modal(function (m, close) {
+    var q = el("div", { class: "qr" }); q.innerHTML = qrSvg(location.origin + location.pathname + "#t=" + token());
+    m.appendChild(el("h2", { text: "باز کردن روی گوشی" }));
+    m.appendChild(el("ol", { class: "steps" }, [
+      el("li", { text: "دوربین گوشی را روی این کد بگیر و لینک را باز کن." }),
+      el("li", { text: "روی گوشی «باز کن» را بزن." }),
+      el("li", { text: "اگر گوشی پرسید رمز ذخیره شود، قبول کن؛ دفعه‌ی بعد با همان وارد می‌شوی." })
+    ]));
+    m.appendChild(q);
+    m.appendChild(el("p", { class: "help warn", text: "این کد کلید گیت‌هاب توست. به کسی نشان نده و از آن عکس نگیر." }));
+    m.appendChild(el("div", { class: "actions" }, [el("button", { class: "btn", text: "بستن", onclick: close })]));
+  });
+}
+
 function freeList() { return S.acc.filter(function (x) { return stateOf(x) === "free"; }); }
 
-function login(msg) {
+function login(msg, linked) {
   var app = $("#app"); app.innerHTML = "";
-  var inp = el("input", { id: "tok", type: "password", autocomplete: "off", spellcheck: "false", dir: "ltr", placeholder: "gho_…  یا  github_pat_…" });
+  var inp = el("input", { id: "tok", name: "password", type: "password", autocomplete: "current-password", spellcheck: "false", dir: "ltr", placeholder: "gho_…  یا  github_pat_…" });
+  if (linked) inp.value = linked;
   var err = el("p", { class: "err", text: msg || "" });
   var f = el("form", { class: "center", onsubmit: function (ev) {
     ev.preventDefault();
     var t = inp.value.trim();
-    if (!/^(github_pat_|ghp_|gho_)[A-Za-z0-9_]{20,}$/.test(t)) { err.textContent = "این شبیه توکن گیت‌هاب نیست. باید با gho_ یا github_pat_ شروع شود."; inp.focus(); return; }
+    if (!TOKEN_RE.test(t)) { err.textContent = "این شبیه توکن گیت‌هاب نیست. باید با gho_ یا github_pat_ شروع شود."; inp.focus(); return; }
     try { localStorage.setItem(TK, t); } catch (e) {}
-    load();
+    load().then(function () {   // Chrome: offer to keep it (Safari offers by itself)
+      if (S.loaded && token() && window.PasswordCredential) navigator.credentials.store(new PasswordCredential({ id: "hydra-accounts", password: t })).catch(function () {});
+    });
   } }, [
     logo(),
     el("h2", { text: "حساب‌های هایدرا استودیو" }),
-    el("p", { class: "help", text: "فقط یک بار: توکن گیت‌هاب خودت را بگذار. در همین مرورگر می‌ماند و جای دیگری نمی‌رود." }),
-    el("ol", { class: "steps" }, [
-      el("li", {}, ["در ترمینال مک بزن: ", el("span", { class: "ltr", text: "gh auth token | pbcopy" })]),
+    el("p", { class: "help", text: linked ? "کلید از کامپیوترت رسید. «باز کن» را بزن." : "فقط یک بار: توکن گیت‌هاب خودت را بگذار. در همین مرورگر می‌ماند و فقط به خود گیت‌هاب فرستاده می‌شود." }),
+    linked ? null : el("p", { class: "help", style: "margin-bottom:0" }, [el("b", { text: "روی گوشی: " }), "همین صفحه را روی کامپیوتر باز کن، دکمه‌ی گوشی را در بالای صفحه بزن و کد را با دوربین گوشی بگیر."]),
+    linked ? null : el("p", { class: "help", style: "margin-bottom:0" }, [el("b", { text: "روی مک:" })]),
+    linked ? null : el("ol", { class: "steps" }, [
+      el("li", {}, ["در ترمینال بزن: ", el("span", { class: "ltr", text: "gh auth token | pbcopy" })]),
       el("li", { text: "همین‌جا Paste کن و «باز کن» را بزن." })
     ]),
+    el("input", { class: "sronly", type: "text", name: "username", autocomplete: "username", value: "hydra-accounts", tabindex: "-1", "aria-hidden": "true", readonly: true }),
     el("div", { class: "field" }, [el("label", { for: "tok", text: "توکن گیت‌هاب خودت" }), inp]),
     err,
     el("button", { class: "btn primary", type: "submit", style: "width:100%;justify-content:center", text: "باز کن" }),
     el("p", { class: "faint", style: "font-size:12px;margin:14px 0 0", text: "توکن پنل (github_pat_…) اینجا نمی‌آید؛ آن را بعداً در تنظیمات می‌گذاری." })
   ]);
-  app.appendChild(f); setTimeout(function () { inp.focus(); }, 30);
+  app.appendChild(f); setTimeout(function () { (linked ? $("button", f) : inp).focus(); }, 30);
 }
 
 function render() {
@@ -361,6 +465,7 @@ function render() {
     logo(),
     el("div", {}, [el("h1", { text: "حساب‌های هایدرا استودیو" }), el("div", { class: "sub", text: fa(S.acc.length) + " حساب · " + fa(c.used) + " نفر وارد شده‌اند" })]),
     el("span", { class: "sp" }), rb,
+    el("button", { class: "ibtn", title: "باز کردن روی گوشی", "aria-label": "باز کردن روی گوشی", onclick: phoneBox }, [icon("phone")]),
     el("button", { class: "ibtn", title: "تنظیمات", "aria-label": "تنظیمات", onclick: settings }, [icon("gear")])
   ]));
   if (!S.panelToken) app.appendChild(el("div", { class: "callout" }, [icon("key"),
@@ -562,7 +667,8 @@ function settings() {
   });
 }
 
-if (token()) load(); else login();
+var LINKED = tokenFromLink();
+if (LINKED) login("", LINKED); else if (token()) load(); else login();
 </script>
 </body>
 </html>
