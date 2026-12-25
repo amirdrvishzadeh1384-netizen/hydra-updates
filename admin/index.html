@@ -147,6 +147,12 @@ svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width:
 .qr svg { display: block; width: 100%; height: auto; stroke: none; fill: #000; }
 .sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.votes { margin: 18px 0; display: grid; gap: 10px; }
+.vhead .sp, .vtop .sp, .vfoot .sp { flex: 1; }
+.vhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .vhead h2 { margin: 0; font-size: 17px; }
+.vote { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line, rgba(128,128,128,.25)); display: grid; gap: 8px; } .vote.done { opacity: .6; }
+.vtop, .vfoot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .vstars { direction: ltr; letter-spacing: 1px; color: rgba(128,128,128,.45); } .vstars b { color: #f5a800; }
+.vtext { margin: 0; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; } .verrs { margin: 0; padding: 8px 12px 8px 26px; border-radius: 10px; background: rgba(128,128,128,.12); font-size: 12.5px; text-align: left; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -244,10 +250,14 @@ function load() {
   });
 }
 function readReports(issues, priv) {
-  S.reports = [];
+  S.reports = []; S.votes = [];
   S.acc.forEach(function (a) { a.devs = []; });
   return Promise.all(issues.map(function (it) {
     var b = null; try { b = JSON.parse(it.body || ""); } catch (e) {}
+    if (b && b.kind === "feedback" && b.enc) {                       // stars + a few words (licence.js feedback)
+      if (!priv) return null;
+      return unseal(priv, b.enc).then(function (p) { S.votes.push({ n: it.number, open: it.state !== "closed", at: b.at || it.created_at, ver: String(b.ver || ""), a: S.byId[b.u] || null, stars: Math.max(1, Math.min(5, Math.round(+p.stars) || 1)), text: String(p.text || ""), errs: p.errs instanceof Array ? p.errs.map(String) : [], app: String(p.app || ""), os: String(p.os || "") }); }, function () {});
+    }
     if (!b || typeof b.id !== "string") return null;
     var a = S.byId[b.id]; if (!a) return null;
     var dev = { d: String(b.d || "?"), at: b.at || it.created_at, seen: b.seen || it.updated_at, ver: b.ver || "", n: it.number, ok: false, name: null };
@@ -256,6 +266,7 @@ function readReports(issues, priv) {
     if (b.enc && priv) checks.push(unseal(priv, b.enc).then(function (p) { dev.name = p; }, function () {}));
     return Promise.all(checks).then(function () { a.devs.push(dev); S.reports.push(dev); });
   })).then(function () {
+    S.votes.sort(function (x, y) { return String(y.at).localeCompare(String(x.at)); });
     S.acc.forEach(function (a) { a.devs.sort(function (x, y) { return String(y.seen).localeCompare(String(x.seen)); }); });
   });
 }
@@ -480,6 +491,8 @@ function render() {
   var pk = Object.keys(places).sort(function (a, b) { return places[b] - places[a]; });
   if (pk.length) app.appendChild(el("div", { class: "where" }, [icon("pin"), "کجا هستند:"].concat(pk.map(function (p) { return el("span", { class: "chip" }, [el("bdi", { text: p }), el("b", { text: fa(places[p]) })]); }))));
 
+  if ((S.votes || []).length) app.appendChild(votes());
+
   var TABS = [["used", "وارد شده‌ها", c.used], ["given", "داده شده", c.given], ["free", "آزاد", c.free], ["all", "همه", S.acc.length]];
   if (!S.tabSet) { S.filter = c.used ? "used" : (c.given ? "given" : "free"); S.tabSet = true; }
   var q = el("input", { type: "search", placeholder: "جست‌وجو: اسم، تلفن، نام کاربری…", value: S.q, "aria-label": "جست‌وجو", oninput: function () { S.q = q.value; S.shown = 150; drawList(); } });
@@ -508,6 +521,25 @@ function render() {
     if (items.length > S.shown) list.appendChild(el("div", { class: "more" }, [el("button", { class: "btn small", text: "نمایش بیشتر (" + fa(items.length - S.shown) + ")", onclick: function () { S.shown += 300; drawList(); } })]));
   }
   drawList();
+}
+
+// what people think: stars and problems, newest first; "done" closes the issue on GitHub
+function votes() {
+  var all = S.votes, open = all.filter(function (v) { return v.open; }), sum = all.reduce(function (m, v) { return m + v.stars; }, 0), list = S.votesAll ? all : open;
+  function starsOf(n) { return el("span", { class: "vstars", role: "img", "aria-label": n + " از ۵" }, [el("b", { text: "★★★★★".slice(0, n) }), "★★★★★".slice(n)]); }
+  var box = el("section", { class: "votes", "aria-label": "نظرها" }, [el("div", { class: "vhead" }, [el("h2", { text: "نظرها و ایرادها" }), el("span", { class: "faint", text: fa((sum / all.length).toFixed(1)) + " از ۵ · " + fa(all.length) + " نظر · " + fa(open.length) + " بررسی‌نشده" }), el("span", { class: "sp" }),
+    el("button", { class: "btn small", text: S.votesAll ? "فقط بررسی‌نشده‌ها" : "همه", onclick: function () { S.votesAll = !S.votesAll; render(); } })])]);
+  if (!list.length) box.appendChild(el("div", { class: "empty", text: "همه بررسی شده‌اند." }));
+  list.slice(0, 60).forEach(function (v) {
+    var o = v.a && owner(v.a), who = o ? o.f + " " + o.l : v.a ? (v.a.to || v.a.u) : "ناشناس", row = el("article", { class: "vote" + (v.open ? "" : " done") }, [
+      el("div", { class: "vtop" }, [starsOf(v.stars), el("b", {}, [el("bdi", { text: who })]), el("span", { class: "sp" }), el("span", { class: "faint", text: ago(Date.parse(v.at)) })]),
+      v.text ? el("p", { class: "vtext", dir: /[\u0600-\u06ff]/.test(v.text) ? "rtl" : "ltr", text: v.text }) : null,
+      v.errs.length ? el("ul", { class: "verrs ltr" }, v.errs.map(function (e) { return el("li", { text: e }); })) : null,
+      el("div", { class: "vfoot" }, [el("span", { class: "ltr faint", text: [v.ver, v.app, v.os].filter(Boolean).join(" · ") }), el("span", { class: "sp" })])]);
+    if (v.open) { var b = el("button", { class: "btn small", text: "بررسی شد", onclick: function () { b.disabled = true; gh("/issues/" + v.n, { method: "PATCH", body: { state: "closed" } }).then(function () { v.open = false; render(); }, function (e) { b.disabled = false; toast("ذخیره نشد: " + (e.message || e)); }); } }); row.lastChild.appendChild(b); }
+    box.appendChild(row);
+  });
+  return box;
 }
 
 // the main action: the next free account, ready to copy and hand out
