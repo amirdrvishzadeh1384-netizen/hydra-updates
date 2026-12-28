@@ -1,0 +1,4 @@
+Depth Anything V2 Small (Apache License 2.0), ONNX export by onnx-community, 8 bit.
+https://huggingface.co/depth-anything/Depth-Anything-V2-Small
+ONNX Runtime Web 1.17.3 (MIT License), Copyright (c) Microsoft Corporation.
+https://github.com/microsoft/onnxruntime
